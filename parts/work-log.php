@@ -930,9 +930,11 @@ function fitModal() {
 function fitOnce() {
   const strip = $('mStrip'), top = $('mBox').querySelector('.m-top').offsetHeight + 12;
   const room = innerHeight - 32 - top - 34 - (strip.hidden ? 0 : strip.offsetHeight + 12);
-  const vert = P.list[P.i].tall || (P.vert && canVert(P.list[P.i]));
+  const p = P.list[P.i], v45 = P.vert && canVert(p), vert = p.tall || v45;
   let w = Math.min(1240, innerWidth - 32), h;
-  if (vert) { h = Math.max(380, room); w = Math.min(w, Math.max(Math.min(640, w), h * 4 / 5)); }
+  /* An upright piece's frame is wider than its picture: a page's own player bar
+     then keeps one row (it wraps under about 760 px) and the film stays tall. */
+  if (vert) { h = Math.max(380, room); w = Math.min(w, Math.max(Math.min(p.tall && !v45 ? 800 : 640, w), h * 4 / 5)); }
   else { h = w * 9 / 16; if (h > room) { h = Math.max(260, room); w = Math.min(w, h * 16 / 9); } }
   if (!strip.hidden) w = Math.max(w, Math.min(720, innerWidth - 32));
   $('mBox').style.maxWidth = Math.round(w) + 'px'; mFrame.style.height = Math.round(h) + 'px';

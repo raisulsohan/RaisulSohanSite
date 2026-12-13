@@ -2,7 +2,7 @@
 
 [![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg?logo=wordpress&logoColor=white)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg?logo=php&logoColor=white)](https://php.net)
-[![Version](https://img.shields.io/badge/Version-9.14.0-0080ff.svg)](style.css)
+[![Version](https://img.shields.io/badge/Version-9.14.1-0080ff.svg)](style.css)
 [![Zero-Plugin Architecture](https://img.shields.io/badge/Plugins-0%20(Built--in)-success.svg)](#how-it-works)
 [![Responsive](https://img.shields.io/badge/Responsive-Mobile%20%26%20Desktop-brightgreen.svg)](#how-it-works)
 
@@ -15,6 +15,7 @@ A beautifully crafted, bespoke WordPress theme designed and built by Raisul Soha
 **Upright work gets a tall frame.**
 
 - **9.14.0: A 9:16 or 4:5 piece can be marked upright.** An uploaded piece (an mp4, a zip of pages or one page) takes `tall`, from the *Add a piece* form, the row's *Edit* form or `POST rs/v1/work-log/items[/<id>]`. The pop-up player then gives it the tall frame Facebook reels already had, so a vertical film fills a phone's screen height instead of a strip in a 16:9 box. The piece's clips follow it, except YouTube ones, which keep their own setting. `scripts/work-log-import.mjs --videos` sends `"tall"` from a `piece.json`; left out, `--names` leaves the site's setting alone.
+- **9.14.1: A wider tall frame on desktop.** An upright piece's frame is up to 800 px wide instead of 640, so an HTML piece's own player bar keeps one row (it wrapped under about 760 px) and the film is taller (Mock & Proper: 643 px instead of 605 at 1440 × 900). The picture is unchanged on phones, and a 4:5 cut chosen with the 16:9 / 4:5 switch keeps its 4:5 frame.
 
 ## What's new in 9.13
 
