@@ -625,6 +625,184 @@ function rs_wla_yt_picture( $id, $file ) {
 	return false;
 }
 
+/* ── Facebook ───────────────────────────────────────────────────────────── */
+
+/**
+ * The id in a Facebook video address (a reel, watch?v=, a page's videos/),
+ * or the id itself.
+ *
+ * @param string $in As given.
+ * @return string Empty when there is none.
+ */
+function rs_wla_fb_id( $in ) {
+	$in = trim( (string) $in );
+	if ( preg_match( '/^\d{8,20}$/', $in ) ) {
+		return $in;
+	}
+	if ( preg_match( '#^(?:https?://)?(?:www\.|m\.|web\.)?facebook\.com/(?:reel/|watch/?\?(?:[^\#]*&)?v=|[^/?\#]+/videos/(?:[^/?\#]+/)?)(\d{8,20})(?!\d)#', $in, $m ) ) {
+		return $m[1];
+	}
+
+	return '';
+}
+
+/**
+ * Keep a Facebook video's picture in the piece's folder. Facebook gives no
+ * picture address of its own to ask for, so the one its page gave (on its
+ * image servers) is fetched once and kept.
+ *
+ * @param string $url  The picture's address, https on fbcdn.net.
+ * @param string $file Where to, without the extension.
+ * @return string The file's name with its extension, or '' when it failed.
+ */
+function rs_wla_fb_picture( $url, $file ) {
+	$url  = (string) $url;
+	$host = (string) wp_parse_url( $url, PHP_URL_HOST );
+	if ( 0 !== strpos( $url, 'https://' ) || ! preg_match( '/(^|\.)fbcdn\.net$/', $host ) ) {
+		return '';
+	}
+	$res = wp_safe_remote_get( $url, array( 'timeout' => 15 ) );
+	if ( is_wp_error( $res ) || 200 !== wp_remote_retrieve_response_code( $res ) ) {
+		return '';
+	}
+	$img = wp_remote_retrieve_body( $res );
+	if ( strlen( $img ) < 2000 ) {
+		return '';
+	}
+	if ( "\xFF\xD8" === substr( $img, 0, 2 ) ) {
+		$ext = 'jpg';
+	} elseif ( 'RIFF' === substr( $img, 0, 4 ) && 'WEBP' === substr( $img, 8, 4 ) ) {
+		$ext = 'webp';
+	} elseif ( "\x89PNG" === substr( $img, 0, 4 ) ) {
+		$ext = 'png';
+	} else {
+		return '';
+	}
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+	return file_put_contents( $file . '.' . $ext, $img ) ? wp_basename( $file ) . '.' . $ext : '';
+}
+
+/**
+ * Add Facebook reels as a piece: one reel, or a set of them as its clips (the
+ * first plays when the card opens). Facebook's plugin plays them; their
+ * pictures are kept here. A set whose first reel is on the log already is
+ * left as it is.
+ *
+ * @param array $req facebook (an address or an id), date (Facebook's day is
+ *                   not read here, so it is needed), title, and, as for any
+ *                   piece, title_bn, kind, client, type_bn, type_en, desc_bn,
+ *                   desc_en, hidden, id; dur (seconds), picture (its address
+ *                   on fbcdn.net); clips [{facebook, title, title_bn, picture,
+ *                   dur}].
+ * @return array|WP_Error The stored record.
+ */
+function rs_work_log_add_facebook( $req ) {
+	$root = rs_wla_root();
+	if ( is_wp_error( $root ) ) {
+		return $root;
+	}
+
+	$fb = rs_wla_fb_id( $req['facebook'] );
+	if ( ! $fb ) {
+		return new WP_Error( 'rs_wl_fb', rs_wla_t( 'এটা Facebook ভিডিওর লিংক নয়।', 'This is not the address of a Facebook video.' ), array( 'status' => 400 ) );
+	}
+	foreach ( rs_work_log_store()['items'] as $old ) {
+		if ( isset( $old['fb'] ) && $old['fb'] === $fb ) {
+			return $old;
+		}
+	}
+
+	$meta = rs_wla_meta( $req );
+	if ( empty( $meta['date'] ) || empty( $meta['title'] ) ) {
+		return new WP_Error( 'rs_wl_fb_date', rs_wla_t( 'Facebook ভিডিওর নাম আর তারিখ লিখে যোগ করুন।', 'Write the name and the date of a Facebook video to add it.' ), array( 'status' => 400 ) );
+	}
+
+	$kinds = rs_work_log_kinds();
+	$kind  = isset( $meta['kind'] ) ? $meta['kind'] : 'edit';
+	$title = $meta['title'];
+	$date  = $meta['date'];
+
+	$id  = rs_wla_new_id( ! empty( $req['id'] ) ? $req['id'] : $title, rs_wla_taken() );
+	$dir = $id;
+	for ( $n = 2; is_dir( $root . '/' . $dir ); $n++ ) {
+		$dir = $id . '-' . $n;
+	}
+	$target = $root . '/' . $dir;
+	if ( ! wp_mkdir_p( $target ) ) {
+		return new WP_Error( 'rs_wl_dir', rs_wla_t( 'ফোল্ডার বানানো গেল না।', 'Could not create the folder.' ), array( 'status' => 500 ) );
+	}
+
+	$picture = function ( $url, $name, $says ) use ( $target, $kinds, $kind, $date ) {
+		$got = rs_wla_fb_picture( $url, $target . '/' . $name );
+		if ( $got ) {
+			return $got;
+		}
+		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+		file_put_contents( $target . '/' . $name . '.svg', rs_wla_poster_svg( $says, rs_is_en() ? $kinds[ $kind ]['en'] : $kinds[ $kind ]['bn'], $date ) );
+		return $name . '.svg';
+	};
+
+	$clips = array();
+	foreach ( ! empty( $req['clips'] ) && is_array( $req['clips'] ) ? array_slice( array_values( $req['clips'] ), 0, 40 ) : array() as $c ) {
+		$cf = is_array( $c ) && isset( $c['facebook'] ) ? rs_wla_fb_id( $c['facebook'] ) : '';
+		$ct = is_array( $c ) && isset( $c['title'] ) ? sanitize_text_field( $c['title'] ) : '';
+		if ( ! $cf || '' === $ct ) {
+			continue;
+		}
+		$clips[] = array(
+			'title'    => $ct,
+			'title_bn' => isset( $c['title_bn'] ) ? sanitize_text_field( $c['title_bn'] ) : '',
+			'fb'       => $cf,
+			'tall'     => true,
+			'dur'      => isset( $c['dur'] ) ? absint( $c['dur'] ) : 0,
+			'entry'    => '',
+			'poster'   => $cf === $fb && ! empty( $req['picture'] ) ? '' : $picture( isset( $c['picture'] ) ? $c['picture'] : '', 'clip-' . $cf, $ct ),
+		);
+	}
+
+	$cover = $picture( isset( $req['picture'] ) ? $req['picture'] : '', 'cover-' . $fb, $title );
+	foreach ( $clips as $i => $c ) {
+		if ( '' === $c['poster'] ) {
+			$clips[ $i ]['poster'] = $cover;
+		}
+	}
+
+	$item = array(
+		'id'       => $id,
+		'date'     => $date,
+		'kind'     => $kind,
+		'title'    => $title,
+		'title_bn' => isset( $meta['title_bn'] ) ? $meta['title_bn'] : '',
+		'client'   => ! empty( $meta['client'] ),
+		'type_bn'  => isset( $meta['type_bn'] ) ? $meta['type_bn'] : '',
+		'type_en'  => isset( $meta['type_en'] ) ? $meta['type_en'] : '',
+		'desc_bn'  => isset( $meta['desc_bn'] ) ? $meta['desc_bn'] : '',
+		'desc_en'  => isset( $meta['desc_en'] ) ? $meta['desc_en'] : '',
+		'dir'      => $dir,
+		'entry'    => '',
+		'entry45'  => '',
+		'poster'   => $cover,
+		'clips'    => $clips,
+		'bytes'    => 0,
+		'files'    => 1 + count( $clips ),
+		'origin'   => 'facebook:' . $fb,
+		'added'    => time(),
+		'video'    => false,
+		'fb'       => $fb,
+		'tall'     => true,
+		'dur'      => isset( $req['dur'] ) ? absint( $req['dur'] ) : 0,
+	);
+
+	$store                 = rs_work_log_store();
+	$store['items'][ $id ] = $item;
+	if ( ! empty( $req['hidden'] ) ) {
+		$store['hidden'][ $id ] = true;
+	}
+	rs_work_log_store_save( $store );
+
+	return $item;
+}
+
 /**
  * Add a YouTube video as a piece: played by YouTube's own player, its picture
  * kept here. A video that is on the log already is left as it is.
@@ -814,7 +992,13 @@ function rs_work_log_routes() {
 			'callback'            => function ( WP_REST_Request $r ) {
 				$req = $r->get_json_params();
 				$req = is_array( $req ) && $req ? $req : $r->get_params();
-				$it  = ! empty( $req['youtube'] ) ? rs_work_log_add_youtube( $req ) : rs_work_log_import( $req );
+				if ( ! empty( $req['youtube'] ) ) {
+					$it = rs_work_log_add_youtube( $req );
+				} elseif ( ! empty( $req['facebook'] ) ) {
+					$it = rs_work_log_add_facebook( $req );
+				} else {
+					$it = rs_work_log_import( $req );
+				}
 				if ( is_wp_error( $it ) ) {
 					return $it;
 				}
@@ -1005,11 +1189,19 @@ function rs_wla_clip_names( $clips, $names ) {
 			$by[ rs_wla_clean_path( $n['entry'] ) ] = $n;
 		} elseif ( is_array( $n ) && ! empty( $n['youtube'] ) ) {
 			$by[ 'yt:' . rs_wla_yt_id( $n['youtube'] ) ] = $n;
+		} elseif ( is_array( $n ) && ! empty( $n['facebook'] ) ) {
+			$by[ 'fb:' . rs_wla_fb_id( $n['facebook'] ) ] = $n;
 		}
 	}
 	$clips = (array) $clips;
 	foreach ( $clips as $i => $c ) {
-		$key = empty( $c['yt'] ) ? $c['entry'] : 'yt:' . $c['yt'];
+		if ( ! empty( $c['fb'] ) ) {
+			$key = 'fb:' . $c['fb'];
+		} elseif ( ! empty( $c['yt'] ) ) {
+			$key = 'yt:' . $c['yt'];
+		} else {
+			$key = $c['entry'];
+		}
 		if ( ! isset( $by[ $key ] ) ) {
 			continue;
 		}

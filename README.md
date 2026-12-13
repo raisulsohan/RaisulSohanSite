@@ -2,13 +2,19 @@
 
 [![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg?logo=wordpress&logoColor=white)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg?logo=php&logoColor=white)](https://php.net)
-[![Version](https://img.shields.io/badge/Version-9.12.0-0080ff.svg)](style.css)
+[![Version](https://img.shields.io/badge/Version-9.13.0-0080ff.svg)](style.css)
 [![Zero-Plugin Architecture](https://img.shields.io/badge/Plugins-0%20(Built--in)-success.svg)](#how-it-works)
 [![Responsive](https://img.shields.io/badge/Responsive-Mobile%20%26%20Desktop-brightgreen.svg)](#how-it-works)
 
 A beautifully crafted, bespoke WordPress theme designed and built by Raisul Sohan exclusively for his personal writings, with creativity and a focus on an immersive reading experience. It features lightning-fast AJAX navigation, a distraction-free reading modal, native SEO, and a completely plugin-less architecture.
 
 ---
+
+## What's new in 9.13
+
+**Facebook reels in the Work Log.**
+
+- **9.13.0: A Facebook reel is a piece.** `POST rs/v1/work-log/items` takes `facebook` (a reel address or its id) with a name and a date, and `clips` of more reels, so one card can hold a week of reels. They play upright in the pop-up player from Facebook's own video plugin, which works for visitors who are not signed in; nothing of Facebook's loads before the player opens, and there is no preview on hover. The card says "Facebook · 1:20"; the player's link says "Watch on Facebook". Each reel's picture is fetched once from Facebook's image servers (the `picture` address, https on fbcdn.net only) and kept on this site, with a drawn picture when that fails. The *Add a piece* forms still take files and YouTube links only.
 
 ## What's new in 9.12
 

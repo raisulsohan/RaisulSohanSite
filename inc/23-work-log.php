@@ -149,6 +149,8 @@ function rs_work_log_name( $it, $en ) {
  * - client   true for work made for a client.
  * - yt, watch, dur  For a YouTube video: its id, its own page, its length in
  *            seconds; src is then YouTube's player.
+ * - fb, tall For a Facebook reel: its id (src is Facebook's video plugin,
+ *            watch its own page), and true, since a reel stands upright.
  * - clips    For a project: the pieces inside it, each { title, src, img }.
  *
  * @return array[]
@@ -467,6 +469,28 @@ function rs_work_log_yt_watch( $id ) {
 }
 
 /**
+ * The address of a Facebook reel or video's own page.
+ *
+ * @param string $id The video's id (digits).
+ * @return string
+ */
+function rs_work_log_fb_watch( $id ) {
+	return 'https://www.facebook.com/reel/' . rawurlencode( $id ) . '/';
+}
+
+/**
+ * The address a Facebook reel plays at inside the player: Facebook's own
+ * video plugin, which plays for visitors who are not signed in. Nothing of
+ * Facebook's loads until the player opens it.
+ *
+ * @param string $id The video's id (digits).
+ * @return string
+ */
+function rs_work_log_fb( $id ) {
+	return 'https://www.facebook.com/plugins/video.php?href=' . rawurlencode( rs_work_log_fb_watch( $id ) ) . '&show_text=false&autoplay=true';
+}
+
+/**
  * A stored piece in the shape the page reads (see rs_work_log_builtin()).
  *
  * @param array $it The stored record.
@@ -504,6 +528,16 @@ function rs_work_log_from_store( $it ) {
 		$row['preview'] = false;
 	}
 
+	/* A Facebook reel: the same, upright, played by Facebook's plugin. */
+	if ( ! empty( $it['fb'] ) ) {
+		$row['src']     = rs_work_log_fb( $it['fb'] );
+		$row['watch']   = rs_work_log_fb_watch( $it['fb'] );
+		$row['fb']      = $it['fb'];
+		$row['dur']     = isset( $it['dur'] ) ? (int) $it['dur'] : 0;
+		$row['tall']    = true;
+		$row['preview'] = false;
+	}
+
 	if ( ! empty( $it['entry45'] ) ) {
 		$row['src45'] = rs_work_log_file_url( $dir, $it['entry45'] );
 	}
@@ -511,12 +545,22 @@ function rs_work_log_from_store( $it ) {
 	if ( ! empty( $it['clips'] ) ) {
 		$row['clips'] = array();
 		foreach ( $it['clips'] as $c ) {
+			if ( ! empty( $c['fb'] ) ) {
+				$src   = rs_work_log_fb( $c['fb'] );
+				$watch = rs_work_log_fb_watch( $c['fb'] );
+			} elseif ( ! empty( $c['yt'] ) ) {
+				$src   = rs_work_log_yt( $c['yt'] );
+				$watch = rs_work_log_yt_watch( $c['yt'] );
+			} else {
+				$src   = rs_work_log_file_url( $dir, $c['entry'] );
+				$watch = '';
+			}
 			$row['clips'][] = array(
 				'title' => $c['title'],
 				'title_bn' => isset( $c['title_bn'] ) ? (string) $c['title_bn'] : '',
-				'src'   => ! empty( $c['yt'] ) ? rs_work_log_yt( $c['yt'] ) : rs_work_log_file_url( $dir, $c['entry'] ),
-				'watch' => ! empty( $c['yt'] ) ? rs_work_log_yt_watch( $c['yt'] ) : '',
-				'tall'  => ! empty( $c['tall'] ),
+				'src'   => $src,
+				'watch' => $watch,
+				'tall'  => ! empty( $c['tall'] ) || ! empty( $c['fb'] ),
 				'img'   => rs_work_log_file_url( $dir, $c['poster'] ),
 			);
 		}

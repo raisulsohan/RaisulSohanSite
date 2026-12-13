@@ -198,7 +198,7 @@ $rs_wl_card = function ( $it ) use ( $rs_wl_t, $rs_wl_abs, $rs_wl_open, $rs_wl_h
 			<span class="pv-tag" aria-hidden="true"><i></i><?php echo esc_html( $rs_wl_t( 'প্রিভিউ · শব্দ বন্ধ', 'Preview · muted' ) ); ?></span>
 			<span class="play" aria-hidden="true"><?php echo $rs_wl_icon_play; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- A fixed SVG. ?></span>
 			<span class="tags">
-				<?php if ( ! empty( $it['yt'] ) ) : ?><span><?php echo $rs_wl_icon_play; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- A fixed SVG. ?><?php echo esc_html( 'YouTube' . ( ! empty( $it['dur'] ) ? ' · ' . $rs_wl_dur( $it['dur'] ) : '' ) ); ?></span><?php endif; ?>
+				<?php if ( ! empty( $it['yt'] ) || ! empty( $it['fb'] ) ) : ?><span><?php echo $rs_wl_icon_play; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- A fixed SVG. ?><?php echo esc_html( ( empty( $it['fb'] ) ? 'YouTube' : 'Facebook' ) . ( ! empty( $it['dur'] ) ? ' · ' . $rs_wl_dur( $it['dur'] ) : '' ) ); ?></span><?php endif; ?>
 				<?php if ( $n ) : ?><span><?php echo $rs_wl_icon_clips; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- A fixed SVG. ?><?php echo esc_html( $rs_wl_en ? $n . ' clips' : rs_bn_digits( $n ) . 'টি ক্লিপ' ); ?></span><?php endif; ?>
 				<?php if ( $rs_wl_has45( $it ) ) : ?><span>16:9 · 4:5</span><?php endif; ?>
 			</span>
@@ -460,6 +460,7 @@ $rs_wl_t_title = $rs_wl_title . ' · ' . get_bloginfo( 'name' );
 	.icon-btn { width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .1); cursor: pointer; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
 	.icon-btn:hover { background: rgba(255, 255, 255, .18); }
 	.m-frame { width: 100%; border: 0; border-radius: 14px; background: #050506; display: block; }
+	.m-frame.reel { margin-inline: auto; }
 	.m-strip { display: flex; gap: 10px; margin: 0; padding: 2px 2px 8px; list-style: none; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-color: #3a3a3c transparent; scrollbar-width: thin; }
 	.m-strip li { flex: 0 0 148px; min-width: 0; }
 	.m-strip button { display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--fg2); text-align: left; cursor: pointer; }
@@ -820,6 +821,7 @@ foreach ( $rs_wl_items as $rs_wl_it ) {
 		'src45'   => empty( $rs_wl_it['src45'] ) ? '' : $rs_wl_abs( $rs_wl_it['src45'] ),
 		'map'     => ! empty( $rs_wl_it['map'] ),
 		'watch'   => empty( $rs_wl_it['watch'] ) ? '' : $rs_wl_it['watch'],
+		'tall'    => ! empty( $rs_wl_it['tall'] ),
 		'local'   => ! preg_match( '#^https?://#', $rs_wl_it['src'] ),
 		'preview' => ! isset( $rs_wl_it['preview'] ) || false !== $rs_wl_it['preview'],
 		'clips'   => array(),
@@ -855,6 +857,7 @@ echo wp_json_encode(
 		'main'  => $rs_wl_t( 'মূল ভিডিও', 'Main video' ),
 		'open'  => $rs_wl_t( 'আলাদা খুলুন ↗', 'Open ↗' ),
 		'tube'  => $rs_wl_t( 'YouTube-এ দেখুন ↗', 'Watch on YouTube ↗' ),
+		'fb'    => $rs_wl_t( 'Facebook-এ দেখুন ↗', 'Watch on Facebook ↗' ),
 	)
 );
 ?>;
@@ -933,6 +936,10 @@ function fitOnce() {
   else { h = w * 9 / 16; if (h > room) { h = Math.max(260, room); w = Math.min(w, h * 16 / 9); } }
   if (!strip.hidden) w = Math.max(w, Math.min(720, innerWidth - 32));
   $('mBox').style.maxWidth = Math.round(w) + 'px'; mFrame.style.height = Math.round(h) + 'px';
+  /* Facebook's plugin fills the frame's width and crops what is taller, so a reel gets a frame of its own shape. */
+  const reel = /^https:\/\/www\.facebook\.com\/plugins\//.test(P.list[P.i].src);
+  mFrame.classList.toggle('reel', reel);
+  mFrame.style.width = reel ? Math.round(Math.min(w, h * 9 / 16)) + 'px' : '';
 }
 /* The clips of the piece in the player, the one that plays marked. A piece whose
    main video is one of its clips has no card of its own for it. */
@@ -961,7 +968,7 @@ function loadModal() {
   $('mSeg').hidden = !canVert(p);
   document.querySelectorAll('[data-ar]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.ar === '45') === v ? 'true' : 'false'));
   $('mOpen').href = p.watch || srcOf(p, v);
-  $('mOpen').textContent = p.watch ? T.tube : T.open;
+  $('mOpen').textContent = !p.watch ? T.open : /^https:\/\/www\.facebook\.com\//.test(p.watch) ? T.fb : T.tube;
   const multi = P.list.length > 1; $('mPrev').hidden = !multi; $('mNext').hidden = !multi;
   mFrame.src = srcOf(p, v);
   if (p.hash && location.hash !== p.hash) history.replaceState(null, '', p.hash);
@@ -983,7 +990,7 @@ function closePlayer() {
   history.replaceState(null, '', location.pathname + location.search);
   if (P.last) P.last.focus({ preventScroll: true });
 }
-const entry = w => ({ id: w.id, title: w.title, type: w.type, src: w.src, src45: w.src45, map: w.map, local: w.local, watch: w.watch, clip: -1, hash: '#' + w.id });
+const entry = w => ({ id: w.id, title: w.title, type: w.type, src: w.src, src45: w.src45, map: w.map, local: w.local, watch: w.watch, tall: w.tall, clip: -1, hash: '#' + w.id });
 const clipEntry = (w, c, i) => ({ id: w.id, title: c.num + ' · ' + c.title, type: w.title, src: c.src, src45: '', map: w.map, local: !c.watch, watch: c.watch, tall: c.tall, clip: i, hash: '#' + w.id + '/' + (i + 1) });
 function playWork(id) {
   const list = WORKS.filter(shown);
