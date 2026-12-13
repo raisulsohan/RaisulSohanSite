@@ -60,6 +60,7 @@
 						title: form.elements.title.value,
 						title_bn: form.elements.title_bn.value,
 						client: form.elements.client.checked,
+						tall: form.elements.tall.checked,
 						date: form.date.value,
 						kind: form.kind.value,
 						desc_bn: form.desc_bn.value,
@@ -188,13 +189,14 @@
 				f.elements[ k ].value = row[ k ] || '';
 			} );
 			f.elements.client.checked = !! row.client;
+			f.elements.tall.checked = !! row.tall;
 			$( '[data-cancel]', ed ).addEventListener( 'click', () => ed.remove() );
 			f.addEventListener( 'submit', async ( ev ) => {
 				ev.preventDefault();
 				try {
 					const r = await api( '/items/' + tr.dataset.id, {
 						method: 'POST',
-						json: F.reduce( ( o, k ) => Object.assign( o, { [ k ]: f.elements[ k ].value } ), { client: f.elements.client.checked } ),
+						json: F.reduce( ( o, k ) => Object.assign( o, { [ k ]: f.elements[ k ].value } ), { client: f.elements.client.checked, tall: f.elements.tall.checked } ),
 					} );
 					paint( tr, r.data );
 					ed.remove();

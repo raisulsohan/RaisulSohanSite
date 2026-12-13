@@ -366,6 +366,10 @@ function rs_wla_meta( $in ) {
 	if ( isset( $in['client'] ) ) {
 		$out['client'] = rest_sanitize_boolean( $in['client'] );
 	}
+	/* Upright work (9:16, 4:5) plays in a tall frame in the pop-up player. */
+	if ( isset( $in['tall'] ) ) {
+		$out['tall'] = rest_sanitize_boolean( $in['tall'] );
+	}
 
 	return $out;
 }
@@ -403,8 +407,8 @@ function rs_wla_taken() {
 /**
  * Turn an uploaded file into a piece.
  *
- * @param array $req token, name, title, title_bn, date, kind, client, desc_bn,
- *                   desc_en, entry, entry45,
+ * @param array $req token, name, title, title_bn, date, kind, client, tall,
+ *                   desc_bn, desc_en, entry, entry45,
  *                   clips [{title, title_bn, entry, poster}], poster, video,
  *                   poster_token, poster_name, origin, hidden, replace.
  * @return array|WP_Error The stored record.
@@ -518,6 +522,7 @@ function rs_work_log_import( $req ) {
 		'title'   => $meta['title'],
 		'title_bn' => isset( $meta['title_bn'] ) ? $meta['title_bn'] : '',
 		'client'  => ! empty( $meta['client'] ),
+		'tall'    => ! empty( $meta['tall'] ),
 		'type_bn' => isset( $meta['type_bn'] ) ? $meta['type_bn'] : '',
 		'type_en' => isset( $meta['type_en'] ) ? $meta['type_en'] : '',
 		'desc_bn' => isset( $meta['desc_bn'] ) ? $meta['desc_bn'] : '',
@@ -944,6 +949,7 @@ function rs_wla_row( $it ) {
 		'title'   => $it['title'],
 		'title_bn' => isset( $it['title_bn'] ) ? $it['title_bn'] : '',
 		'client'  => ! empty( $it['client'] ),
+		'tall'    => ! empty( $it['tall'] ),
 		'desc_bn' => $it['desc_bn'],
 		'desc_en' => $it['desc_en'],
 		'img'     => $abs( $it['img'] ),
@@ -1481,6 +1487,7 @@ function rs_work_log_screen() {
 					<label><?php echo esc_html( rs_wla_t( 'পোস্টার ছবি (না দিলে নাম দিয়ে বানানো হবে)', 'Poster image (drawn from the title if empty)' ) ); ?>
 						<input type="file" name="poster" accept=".jpg,.jpeg,.png,.webp,.gif,.svg"></label>
 					<label class="check"><input type="checkbox" name="client" value="1"> <?php echo esc_html( rs_wla_t( 'ক্লায়েন্টের জন্য করা', 'Made for a client' ) ); ?></label>
+					<label class="check"><input type="checkbox" name="tall" value="1"> <?php echo esc_html( rs_wla_t( 'খাড়া কাজ (৯:১৬ বা ৪:৫), উঁচু ফ্রেমে চলবে', 'Upright (9:16 or 4:5): plays in a tall frame' ) ); ?></label>
 					<label class="check"><input type="checkbox" name="hidden" value="1"> <?php echo esc_html( rs_wla_t( 'আপাতত লুকিয়ে রাখুন', 'Keep it hidden for now' ) ); ?></label>
 				</div>
 				<p><button type="submit" class="button button-primary"><?php echo esc_html( rs_wla_t( 'যোগ করুন', 'Add' ) ); ?></button>
@@ -1573,6 +1580,7 @@ function rs_work_log_screen() {
 						<label class="span2"><?php echo esc_html( rs_wla_t( 'বর্ণনা (বাংলা)', 'About it (Bengali)' ) ); ?> <input type="text" name="desc_bn"></label>
 						<label class="span2"><?php echo esc_html( rs_wla_t( 'বর্ণনা (ইংরেজি)', 'About it (English)' ) ); ?> <input type="text" name="desc_en"></label>
 						<label class="check"><input type="checkbox" name="client"> <?php echo esc_html( rs_wla_t( 'ক্লায়েন্টের জন্য করা', 'Made for a client' ) ); ?></label>
+						<label class="check"><input type="checkbox" name="tall"> <?php echo esc_html( rs_wla_t( 'খাড়া কাজ (৯:১৬ বা ৪:৫), উঁচু ফ্রেমে চলবে', 'Upright (9:16 or 4:5): plays in a tall frame' ) ); ?></label>
 						<p class="span4"><button type="submit" class="button button-primary"><?php echo esc_html( rs_wla_t( 'সেভ করুন', 'Save' ) ); ?></button>
 							<button type="button" class="button" data-cancel><?php echo esc_html( rs_wla_t( 'বাদ দিন', 'Cancel' ) ); ?></button></p>
 					</form>

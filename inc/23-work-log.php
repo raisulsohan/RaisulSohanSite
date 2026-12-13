@@ -149,8 +149,11 @@ function rs_work_log_name( $it, $en ) {
  * - client   true for work made for a client.
  * - yt, watch, dur  For a YouTube video: its id, its own page, its length in
  *            seconds; src is then YouTube's player.
- * - fb, tall For a Facebook reel: its id (src is Facebook's video plugin,
- *            watch its own page), and true, since a reel stands upright.
+ * - fb       For a Facebook reel: its id (src is Facebook's video plugin,
+ *            watch its own page). A reel is always tall.
+ * - tall     true for upright work (9:16, 4:5): the pop-up player gives it
+ *            a tall frame. An uploaded piece's clips follow it, unless they
+ *            are YouTube videos.
  * - clips    For a project: the pieces inside it, each { title, src, img }.
  *
  * @return array[]
@@ -507,6 +510,7 @@ function rs_work_log_from_store( $it ) {
 		'title'   => $it['title'],
 		'title_bn' => isset( $it['title_bn'] ) ? (string) $it['title_bn'] : '',
 		'client'  => ! empty( $it['client'] ) || 'client' === $kind,
+		'tall'    => ! empty( $it['tall'] ),
 		'type_bn' => '' !== (string) $it['type_bn'] ? $it['type_bn'] : $kinds[ $kind ]['bn'],
 		'type_en' => '' !== (string) $it['type_en'] ? $it['type_en'] : $kinds[ $kind ]['en'],
 		'desc_bn' => (string) $it['desc_bn'],
@@ -560,7 +564,7 @@ function rs_work_log_from_store( $it ) {
 				'title_bn' => isset( $c['title_bn'] ) ? (string) $c['title_bn'] : '',
 				'src'   => $src,
 				'watch' => $watch,
-				'tall'  => ! empty( $c['tall'] ) || ! empty( $c['fb'] ),
+				'tall'  => ! empty( $c['tall'] ) || ! empty( $c['fb'] ) || ( ! empty( $it['tall'] ) && empty( $c['yt'] ) ),
 				'img'   => rs_work_log_file_url( $dir, $c['poster'] ),
 			);
 		}

@@ -2,13 +2,19 @@
 
 [![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg?logo=wordpress&logoColor=white)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg?logo=php&logoColor=white)](https://php.net)
-[![Version](https://img.shields.io/badge/Version-9.13.0-0080ff.svg)](style.css)
+[![Version](https://img.shields.io/badge/Version-9.14.0-0080ff.svg)](style.css)
 [![Zero-Plugin Architecture](https://img.shields.io/badge/Plugins-0%20(Built--in)-success.svg)](#how-it-works)
 [![Responsive](https://img.shields.io/badge/Responsive-Mobile%20%26%20Desktop-brightgreen.svg)](#how-it-works)
 
 A beautifully crafted, bespoke WordPress theme designed and built by Raisul Sohan exclusively for his personal writings, with creativity and a focus on an immersive reading experience. It features lightning-fast AJAX navigation, a distraction-free reading modal, native SEO, and a completely plugin-less architecture.
 
 ---
+
+## What's new in 9.14
+
+**Upright work gets a tall frame.**
+
+- **9.14.0: A 9:16 or 4:5 piece can be marked upright.** An uploaded piece (an mp4, a zip of pages or one page) takes `tall`, from the *Add a piece* form, the row's *Edit* form or `POST rs/v1/work-log/items[/<id>]`. The pop-up player then gives it the tall frame Facebook reels already had, so a vertical film fills a phone's screen height instead of a strip in a 16:9 box. The piece's clips follow it, except YouTube ones, which keep their own setting. `scripts/work-log-import.mjs --videos` sends `"tall"` from a `piece.json`; left out, `--names` leaves the site's setting alone.
 
 ## What's new in 9.13
 

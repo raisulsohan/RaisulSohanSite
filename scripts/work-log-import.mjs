@@ -706,7 +706,10 @@ const mb = ( n ) => ( n / 1048576 ).toFixed( 1 ) + ' MB';
    Each folder under <dir> with a piece.json is one piece made of mp4s:
      { "origin": "05. Moksedur Shabuj/Task 12", "title": "…", "date": "2026-11-21",
        "kind": "client", "main": "part-01.mp4", "cut45": "",
-       "clips": [ { "title": "…", "file": "part-01.mp4" }, … ], "poster": "poster.jpg" }
+       "clips": [ { "title": "…", "file": "part-01.mp4" }, … ], "poster": "poster.jpg",
+       "tall": true }
+   "tall" marks upright work (9:16, 4:5): the pop-up player gives it a tall
+   frame. Left out, --names leaves the site's setting as it is.
    Every mp4 gets a page that plays it (X.mp4 → X.html, the same page the site
    makes for an mp4 added from the dashboard), with X.jpg as its poster when
    there is one. A clip may be the main video too; the file goes up once. */
@@ -773,6 +776,7 @@ function videoPieces( dir ) {
 			descEn: j.desc_en || '',
 			descBn: j.desc_bn || '',
 			client: !! j.client || j.kind === 'client',
+			tall: typeof j.tall === 'boolean' ? j.tall : undefined,
 			kind: /^(reel|map|doc|tool|brand|edit|anim|client)$/.test( j.kind || '' ) ? j.kind : 'anim',
 			entry: page( main ),
 			entry45: has( j.cut45 ) ? page( j.cut45 ) : '',
@@ -802,7 +806,10 @@ async function rename( p, row ) {
 		clips: p.clips,
 		slug: p.title,
 	};
-	const now = decodeURIComponent( path.posix.basename( row.img || '' ) );
+	if ( p.tall !== undefined ) {
+		json.tall = p.tall;
+	}
+	const now =decodeURIComponent( path.posix.basename( row.img || '' ) );
 	if ( p.posterFile ) {
 		/* A picture sent with the videos is in the piece's folder already; a new cover is sent, once. */
 		const cover = 'cover-' + crypto.createHash( 'md5' ).update( fs.readFileSync( p.posterFile ) ).digest( 'hex' ).slice( 0, 10 ) + path.extname( p.poster ).toLowerCase();
@@ -880,6 +887,7 @@ async function videoMain() {
 					desc_en: p.descEn,
 					desc_bn: p.descBn,
 					client: p.client,
+					tall: !! p.tall,
 					date: p.date,
 					kind: p.kind,
 					entry: p.entry,
