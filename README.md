@@ -2,7 +2,7 @@
 
 [![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg?logo=wordpress&logoColor=white)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg?logo=php&logoColor=white)](https://php.net)
-[![Version](https://img.shields.io/badge/Version-9.15.0-0080ff.svg)](style.css)
+[![Version](https://img.shields.io/badge/Version-9.15.1-0080ff.svg)](style.css)
 [![Zero-Plugin Architecture](https://img.shields.io/badge/Plugins-0%20(Built--in)-success.svg)](#how-it-works)
 [![Responsive](https://img.shields.io/badge/Responsive-Mobile%20%26%20Desktop-brightgreen.svg)](#how-it-works)
 
@@ -15,6 +15,7 @@ A beautifully crafted, bespoke WordPress theme designed and built by Raisul Soha
 **The CV of December 2026.**
 
 - **9.15.0: /cv/ says what the new PDF says.** The page takes its text from `Raisul_Sohan_CV_2026.pdf`: Motion Designer · 2D & 3D Animator, the new profile and six figures, a line under the bio about the full-time role in Australia with visa sponsorship, a *What I make* row with the nine kinds of motion work and their examples, *Watch my work* (Showreel 2026, 3D Showreel 2026, the Map Animation Showreel and the work page) in place of the selected work, the rewritten experience, a *Clients and organisations* row and the six tool entries. Nomolos and FumbledFiles are named as Raisul's own channels; Bichitro Biggan as Dr Tanvir Hossain's platform, for which Raisul makes the videos and the website. The highlights and skills rows go, as the PDF has neither. *References* says they are available on request: the referee's email and phone are not on the page, and the bundled PDF (`assets/cv/Raisul_Sohan_CV.pdf`, downloaded as `Raisul_Sohan_CV_2026.pdf`) is the 2026 PDF with that one line replaced the same way. The Google Drive button is hidden until the Drive file holds the new PDF. `rs_cv_2026_v1()` puts the new text into the saved CV once; the dashboard editor has fields for the new rows.
+- **9.15.1: The six figures share one line.** Each figure sits above its label, so a label that wrapped to two lines lifted its figure; every cell now starts at the top, and the labels hang below the figures.
 
 ## What's new in 9.14
 

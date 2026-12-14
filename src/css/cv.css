@@ -85,6 +85,13 @@
 	gap: 1.5rem 2rem;
 }
 
+/* Each figure sits above its label (column-reverse), so a label of two
+   lines pushed its figure up. Start every cell at the top: the figures
+   share one line and the labels hang below them. */
+.rs-cv .rs-pf__stats div {
+	justify-content: flex-end;
+}
+
 @media (max-width: 1099px) {
 	.rs-cv .rs-pf__stats {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
