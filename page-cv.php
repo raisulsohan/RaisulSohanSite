@@ -319,12 +319,37 @@ $rs_contact_icons = array(
 			</section>
 			<?php endif; ?>
 
-			<?php /* No referee's contact details on the public page: the row
-			   says that references are available on request. */ ?>
-			<?php if ( ! empty( $rs_cv['references'] ) ) : ?>
+			<?php /* Referees: name, title, any contact given for the page and how
+			   we worked together. Dr Hossain's email and phone stay off the
+			   public page (his entry has none); the note row, when set, goes
+			   under the entries. */ ?>
+			<?php
+			$rs_referees = array_filter(
+				(array) ( isset( $rs_cv['referees'] ) ? $rs_cv['referees'] : array() ),
+				static function ( $r ) {
+					return is_array( $r ) && ! empty( $r['name'] );
+				}
+			);
+			?>
+			<?php if ( $rs_referees || ! empty( $rs_cv['references'] ) ) : ?>
 			<section class="rs-cv__row" aria-labelledby="rs-cv-references-title">
 				<h3 class="rs-cv__h" id="rs-cv-references-title"><?php echo esc_html( $rs_cv['labels']['references'] ); ?></h3>
-				<p class="rs-cv__languages"><?php echo esc_html( $rs_cv['references'] ); ?></p>
+				<div class="rs-cv__referees">
+					<?php foreach ( $rs_referees as $rs_ref ) : ?>
+						<section class="rs-cv__referee">
+							<h4 class="rs-cv__referee-name"><?php echo esc_html( $rs_ref['name'] ); ?></h4>
+							<?php if ( ! empty( $rs_ref['title'] ) ) : ?><p class="rs-cv__referee-title"><?php echo esc_html( $rs_ref['title'] ); ?></p><?php endif; ?>
+							<?php if ( ! empty( $rs_ref['email'] ) || ! empty( $rs_ref['phone'] ) ) : ?>
+							<p class="rs-cv__referee-contact">
+								<?php if ( ! empty( $rs_ref['email'] ) && is_email( $rs_ref['email'] ) ) : ?><a href="<?php echo esc_url( 'mailto:' . $rs_ref['email'] ); ?>"><?php echo esc_html( $rs_ref['email'] ); ?></a><?php endif; ?>
+								<?php if ( ! empty( $rs_ref['phone'] ) ) : ?><span><?php echo esc_html( $rs_ref['phone'] ); ?></span><?php endif; ?>
+							</p>
+							<?php endif; ?>
+							<?php if ( ! empty( $rs_ref['how'] ) ) : ?><p class="rs-cv__referee-how"><strong><?php echo esc_html( $rs_cv['labels']['how_we_worked'] ); ?></strong> <?php echo esc_html( $rs_ref['how'] ); ?></p><?php endif; ?>
+						</section>
+					<?php endforeach; ?>
+				</div>
+				<?php if ( ! empty( $rs_cv['references'] ) ) : ?><p class="rs-cv__languages rs-cv__referees-note"><?php echo esc_html( $rs_cv['references'] ); ?></p><?php endif; ?>
 			</section>
 			<?php endif; ?>
 		</article>

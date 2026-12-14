@@ -585,6 +585,67 @@ a.rs-cv__contact-item:focus-visible .rs-cv__contact-value {
 	}
 }
 
+/* Referees: two side by side on wide screens, one over the other on
+   phones; each name over its title, contact and how we worked. */
+
+.rs-cv__referees {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5rem clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.rs-cv__referee {
+	min-width: 0;
+}
+
+.rs-cv__referee-name {
+	margin: 0 0 0.25rem;
+	font-family: var(--rs-display);
+	font-size: 1.0625rem;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--cv-text);
+}
+
+.rs-cv__referee-title {
+	margin: 0;
+	font-size: 0.9375rem;
+	line-height: 1.55;
+	color: var(--cv-text2);
+}
+
+.rs-cv__referee-contact {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	margin: 0.35rem 0 0;
+	font-size: 0.9375rem;
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+}
+
+.rs-cv__referee-how {
+	margin: 0.5rem 0 0;
+	font-size: 0.875rem;
+	line-height: 1.55;
+	color: var(--cv-muted);
+}
+
+.rs-cv__referee-how strong {
+	font-weight: 600;
+	color: var(--cv-text2);
+}
+
+.rs-cv__referees-note {
+	margin-top: 1.25rem;
+}
+
+@media (max-width: 760px) {
+	.rs-cv__referees {
+		grid-template-columns: 1fr;
+	}
+}
+
 /* Clients: each group's name over its list of names. */
 
 .rs-cv__clients {
@@ -1082,6 +1143,30 @@ a.rs-cv__contact-item:focus-visible .rs-cv__contact-value {
 	.rs-cv__clients {
 		gap: 2mm;
 		max-width: none;
+	}
+
+	.rs-cv__referees {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 2mm 6mm;
+	}
+
+	.rs-cv__referee {
+		break-inside: avoid;
+	}
+
+	.rs-cv__referee-name {
+		font-size: 9.6pt;
+	}
+
+	.rs-cv__referee-title,
+	.rs-cv__referee-contact {
+		margin-top: 0;
+		font-size: 8.8pt;
+	}
+
+	.rs-cv__referee-how {
+		margin-top: 0.8mm;
+		font-size: 8pt;
 	}
 
 	.rs-cv__hl {

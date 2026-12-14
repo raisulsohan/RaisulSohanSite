@@ -411,9 +411,9 @@ function rs_cv_data( $post_id = 0 ) {
  * The CV's text as Raisul_Sohan_CV_2026.pdf says it (December 2026), for
  * the defaults and for rs_cv_2026_v1(), which puts it into a saved CV.
  *
- * Two differences from the PDF, on purpose: the referee's email and phone
- * are not on the public page (the References row says they are available
- * on request), and the tools keep their links to their project pages.
+ * Two differences from the PDF, on purpose: Dr Hossain's email and phone
+ * are not on the public page (the Referees row shows his name, title and
+ * how we work together), and the tools keep their links to their project pages.
  * Nomolos and FumbledFiles are the channels of my own; Bichitro Biggan is
  * Dr Tanvir Hossain's platform, which I make videos and the website for.
  *
@@ -534,7 +534,7 @@ function rs_cv_2026_content() {
 				'dates'   => 'Apr 2026 – Present',
 				'bullets' => array(
 					'Animate voice-over explainers and documentaries for YouTube channels and studios, working with production partners and direct clients in Bangladesh and abroad.',
-					'Make weekly social media reels for skincare and beauty brands (Divaniz, K-Beauty Mart), and football drill reels for an international client.',
+					'Make weekly social media reels for skincare and beauty brands (Divaniz, K-Beauty Mart). In 2026, edited football drill reels for AppaVision Media (USA).',
 					'Since October 2025, make science videos for Facebook and YouTube and build the website for Bichitro Biggan, a Bengali science communication platform led by Dr Tanvir Hossain.',
 					'Run my own animated documentary channels, **Nomolos** (history) and **FumbledFiles** (true crime): research, script, illustration, animation and sound design.',
 					'Build and maintain 13 free tools for After Effects, Premiere Pro, Figma, Chrome and Windows, and two bilingual WordPress sites (**bichitrobiggan.com** and **raisulsohan.com**).',
@@ -655,7 +655,25 @@ function rs_cv_2026_content() {
 		),
 
 		'languages'    => 'Bengali (native) · English (professional)',
-		'references'   => 'References available on request.',
+		/* Dr Hossain's email and phone stay off the public page; the
+		   PDF carries them. Suly gave his email for the page. */
+		'referees'     => array(
+			array(
+				'name'  => 'Dr Tanvir Hossain',
+				'title' => "Popular Science Communicator · Intellectual Property Consultant · Plant Breeder's Rights (PBR) Qualified Person · Former Senior Examiner, IP Australia",
+				'email' => '',
+				'phone' => '',
+				'how'   => 'Since October 2025, I have worked with Dr Hossain on his science communication platform, Bichitro Biggan. I build and improve the website and produce educational science videos for Facebook and YouTube that make complex science easy to understand.',
+			),
+			array(
+				'name'  => 'Sulayman (Suly) Sanyang',
+				'title' => 'Founder, AppaVision Media (USA)',
+				'email' => 'suly@appavision.com',
+				'phone' => '',
+				'how'   => "In 2026, I edited football drill reels for AppaVision Media's social media channels.",
+			),
+		),
+		'references'   => '',
 		'work_url'     => '/work/',
 		'pdf_filename' => 'Raisul_Sohan_CV_2026.pdf',
 		/* The old PDF's copy on Google Drive; empty hides the button until
@@ -701,7 +719,8 @@ function rs_cv_default_labels() {
 		'skills'            => 'Skills',
 		'education'         => 'Education',
 		'languages'         => 'Languages',
-		'references'        => 'References',
+		'references'        => 'Referees',
+		'how_we_worked'     => 'How we worked together:',
 		'updated_prefix'    => 'Last updated',
 		'also_pdf'          => 'Also as a PDF',
 		'see_work'          => 'See the work',
@@ -878,7 +897,7 @@ function rs_cv_render_editor_box( $post ) {
 		'what_i_make' => 'What I make heading', 'examples' => 'Examples label',
 		'highlights' => 'Highlights heading', 'experience' => 'Experience heading', 'clients' => 'Clients heading',
 		'open_source_tools' => 'Tools heading', 'tools_note' => 'Tools note', 'skills' => 'Skills heading',
-		'education' => 'Education heading', 'languages' => 'Languages heading', 'references' => 'References heading',
+		'education' => 'Education heading', 'languages' => 'Languages heading', 'references' => 'Referees heading', 'how_we_worked' => 'Referee: how we worked label',
 		'updated_prefix' => 'Last updated prefix', 'also_pdf' => 'PDF link label', 'see_work' => 'Portfolio link label',
 	);
 	foreach ( $label_fields as $key => $label ) {
@@ -927,7 +946,14 @@ function rs_cv_render_editor_box( $post ) {
 	) );
 	rs_cv_editor_repeater( 'education', 'Education item', $cv['education'], array( 'lead' => array( 'label' => 'Qualification' ), 'text' => array( 'label' => 'Institution / details', 'type' => 'textarea', 'wide' => true ) ) );
 	rs_cv_editor_field( 'languages', 'Languages', $cv['languages'], 'textarea', true );
-	rs_cv_editor_field( 'references', 'References (shown as written; empty hides the row)', $cv['references'], 'textarea', true );
+	rs_cv_editor_repeater( 'referees', 'Referee', $cv['referees'], array(
+		'name'  => array( 'label' => 'Name' ),
+		'title' => array( 'label' => 'Title', 'type' => 'textarea', 'wide' => true ),
+		'email' => array( 'label' => 'Email (empty hides it)' ),
+		'phone' => array( 'label' => 'Phone (empty hides it)' ),
+		'how'   => array( 'label' => 'How we worked together', 'type' => 'textarea', 'wide' => true ),
+	) );
+	rs_cv_editor_field( 'references', 'Note under the referees (empty hides it)', $cv['references'], 'textarea', true );
 	echo '</details></div>';
 }
 
@@ -1056,6 +1082,7 @@ function rs_cv_save_editor_data( $post_id, $post ) {
 		'films'      => array( 'title' => 'text', 'url' => 'url', 'meta' => 'text', 'text' => 'textarea' ),
 		'skills'     => array( 'group' => 'text', 'items' => 'lines' ),
 		'education'  => array( 'lead' => 'text', 'text' => 'textarea' ),
+		'referees'   => array( 'name' => 'text', 'title' => 'textarea', 'email' => 'text', 'phone' => 'text', 'how' => 'textarea' ),
 	);
 	foreach ( $row_fields as $key => $fields ) {
 		if ( isset( $input[ $key ] ) ) {
@@ -3097,3 +3124,80 @@ function rs_cv_2026_v1() {
 	update_site_option( $flag, 1 );
 }
 add_action( 'init', 'rs_cv_2026_v1', 41 );
+
+/**
+ * The CV of 15 December 2026, once (9.16.0): the AppaVision Media line in
+ * the freelance position, and the References row becomes Referees, with
+ * Dr Hossain (no contact details on the page) and Suly Sanyang.
+ *
+ * Only text this theme wrote is changed: the old freelance bullet where it
+ * is still word for word, the "available on request" note, the heading
+ * while it still says "References", and the referees while none are saved.
+ *
+ * @param array $saved Saved CV data, changed in place.
+ * @return bool Whether anything changed.
+ */
+function rs_cv_apply_2026_v2( &$saved ) {
+	$before  = $saved;
+	$content = rs_cv_2026_content();
+
+	$old_bullet = 'Make weekly social media reels for skincare and beauty brands (Divaniz, K-Beauty Mart), and football drill reels for an international client.';
+	$new_bullet = $content['experience'][0]['bullets'][1];
+	if ( isset( $saved['experience'] ) && is_array( $saved['experience'] ) ) {
+		foreach ( $saved['experience'] as $i => $job ) {
+			if ( empty( $job['bullets'] ) || ! is_array( $job['bullets'] ) ) {
+				continue;
+			}
+			foreach ( $job['bullets'] as $j => $bullet ) {
+				if ( $old_bullet === $bullet ) {
+					$saved['experience'][ $i ]['bullets'][ $j ] = $new_bullet;
+				}
+			}
+		}
+	}
+
+	if ( empty( $saved['referees'] ) ) {
+		$saved['referees'] = $content['referees'];
+	}
+	if ( isset( $saved['references'] ) && 'References available on request.' === $saved['references'] ) {
+		$saved['references'] = $content['references'];
+	}
+	if ( isset( $saved['labels']['references'] ) && 'References' === $saved['labels']['references'] ) {
+		$saved['labels']['references'] = 'Referees';
+	}
+
+	return $before !== $saved;
+}
+
+/**
+ * Run rs_cv_apply_2026_v2() on the saved CV, once. A CV that was never
+ * saved shows the defaults, which already carry it.
+ */
+function rs_cv_2026_v2() {
+	$flag = 'rs_cv_2026_v2';
+	if ( get_site_option( $flag ) ) {
+		return;
+	}
+
+	$page  = null;
+	$saved = false;
+	if ( is_multisite() ) {
+		$saved = rs_cv_saved_data();
+	} else {
+		$page  = get_page_by_path( 'cv', OBJECT, 'page' );
+		$saved = $page ? get_post_meta( $page->ID, '_rs_cv_data', true ) : false;
+	}
+
+	if ( is_array( $saved ) && rs_cv_apply_2026_v2( $saved ) ) {
+		if ( is_multisite() ) {
+			update_site_option( 'rs_cv_shared_data_v1', $saved );
+		} elseif ( $page ) {
+			update_post_meta( $page->ID, '_rs_cv_data', $saved );
+		}
+
+		rs_cv_purge_network_caches();
+	}
+
+	update_site_option( $flag, 1 );
+}
+add_action( 'init', 'rs_cv_2026_v2', 42 );
