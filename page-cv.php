@@ -64,6 +64,9 @@ $rs_contact_icons = array(
 			<?php endforeach; ?>
 		</ul>
 		<p class="rs-pf__bio"><?php echo esc_html( $rs_cv['summary'] ); ?></p>
+		<?php if ( ! empty( $rs_cv['seeking'] ) ) : ?>
+			<p class="rs-cv__seeking"><?php echo esc_html( $rs_cv['seeking'] ); ?></p>
+		<?php endif; ?>
 
 		<div class="rs-pf__actions">
 			<?php if ( $rs_pdf ) : ?>
@@ -123,9 +126,9 @@ $rs_contact_icons = array(
 			</div>
 			<p class="rs-cv__showcase-intro"><?php echo esc_html( $rs_cv['labels']['showcase_intro'] ); ?></p>
 		</div>
-		<div class="rs-cv__projects">
-			<?php foreach ( $rs_cv['films'] as $rs_index => $rs_film ) : ?>
-				<?php if ( empty( $rs_film['url'] ) ) { continue; } ?>
+		<?php $rs_films = array_values( array_filter( is_array( $rs_cv['films'] ) ? $rs_cv['films'] : array(), function ( $rs_film ) { return ! empty( $rs_film['url'] ); } ) ); ?>
+		<div class="rs-cv__projects<?php echo 4 === count( $rs_films ) ? ' rs-cv__projects--four' : ''; ?>">
+			<?php foreach ( $rs_films as $rs_index => $rs_film ) : ?>
 				<a class="rs-cv__project" href="<?php echo esc_url( rs_cv_resolve_url( $rs_film['url'] ) ); ?>" target="_blank" rel="noopener noreferrer">
 					<span class="rs-cv__project-top"><span><?php echo esc_html( $rs_film['meta'] ); ?></span><span class="rs-cv__project-index"><?php echo esc_html( sprintf( '%02d', $rs_index + 1 ) ); ?></span></span>
 					<h3 class="rs-cv__project-title"><?php echo esc_html( $rs_film['title'] ); ?></h3>
@@ -150,6 +153,9 @@ $rs_contact_icons = array(
 			<header class="rs-cv__head">
 				<p class="rs-cv__name"><?php echo esc_html( $rs_cv['name'] ); ?></p>
 				<p class="rs-cv__tag"><?php echo esc_html( implode( '  ·  ', $rs_cv['roles'] ) ); ?></p>
+				<?php if ( ! empty( $rs_cv['seeking'] ) ) : ?>
+					<p class="rs-cv__seeking-print"><?php echo esc_html( $rs_cv['seeking'] ); ?></p>
+				<?php endif; ?>
 			</header>
 
 			<section class="rs-cv__row rs-cv__row--contact" aria-labelledby="rs-cv-contact-title">
@@ -177,6 +183,22 @@ $rs_contact_icons = array(
 				<p class="rs-cv__lede"><?php echo esc_html( $rs_cv['profile'] ); ?></p>
 			</section>
 
+			<?php if ( ! empty( $rs_cv['make'] ) ) : ?>
+			<section class="rs-cv__row" aria-labelledby="rs-cv-make-title">
+				<h3 class="rs-cv__h" id="rs-cv-make-title"><?php echo esc_html( $rs_cv['labels']['what_i_make'] ); ?></h3>
+				<div class="rs-cv__make">
+					<?php foreach ( $rs_cv['make'] as $rs_kind ) : ?>
+						<section class="rs-cv__kind">
+							<h4 class="rs-cv__kind-title"><?php echo esc_html( $rs_kind['title'] ); ?></h4>
+							<?php if ( ! empty( $rs_kind['text'] ) ) : ?><p class="rs-cv__kind-text"><?php echo esc_html( $rs_kind['text'] ); ?></p><?php endif; ?>
+							<?php if ( ! empty( $rs_kind['examples'] ) ) : ?><p class="rs-cv__kind-examples"><strong><?php echo esc_html( $rs_cv['labels']['examples'] ); ?>:</strong> <?php echo esc_html( $rs_kind['examples'] ); ?></p><?php endif; ?>
+						</section>
+					<?php endforeach; ?>
+				</div>
+			</section>
+			<?php endif; ?>
+
+			<?php if ( ! empty( $rs_cv['highlights'] ) ) : ?>
 			<section class="rs-cv__row" aria-labelledby="rs-cv-highlights-title">
 				<h3 class="rs-cv__h" id="rs-cv-highlights-title"><?php echo esc_html( $rs_cv['labels']['highlights'] ); ?></h3>
 				<ul class="rs-cv__hl">
@@ -190,6 +212,7 @@ $rs_contact_icons = array(
 					<?php endforeach; ?>
 				</ul>
 			</section>
+			<?php endif; ?>
 
 			<section class="rs-cv__row" aria-labelledby="rs-cv-experience-title">
 				<h3 class="rs-cv__h" id="rs-cv-experience-title"><?php echo esc_html( $rs_cv['labels']['experience'] ); ?></h3>
@@ -200,7 +223,8 @@ $rs_contact_icons = array(
 								<h4 class="rs-cv__job-title"><?php echo esc_html( $rs_job['title'] ); ?></h4>
 								<span class="rs-cv__job-dates"><?php echo esc_html( $rs_job['dates'] ); ?></span>
 							</div>
-							<p class="rs-cv__job-org"><?php echo esc_html( $rs_job['org'] . ' · ' . $rs_job['place'] ); ?></p>
+							<?php $rs_job_where = implode( ' · ', array_filter( array( $rs_job['org'], $rs_job['place'] ), 'strlen' ) ); ?>
+							<?php if ( $rs_job_where ) : ?><p class="rs-cv__job-org"><?php echo esc_html( $rs_job_where ); ?></p><?php endif; ?>
 							<ul class="rs-cv__list">
 								<?php foreach ( $rs_job['bullets'] as $rs_line ) : ?>
 									<li><?php echo rs_cv_rich( $rs_line ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped in rs_cv_rich(). ?></li>
@@ -210,6 +234,17 @@ $rs_contact_icons = array(
 					<?php endforeach; ?>
 				</div>
 			</section>
+
+			<?php if ( ! empty( $rs_cv['clients'] ) ) : ?>
+			<section class="rs-cv__row" aria-labelledby="rs-cv-clients-title">
+				<h3 class="rs-cv__h" id="rs-cv-clients-title"><?php echo esc_html( $rs_cv['labels']['clients'] ); ?></h3>
+				<div class="rs-cv__clients">
+					<?php foreach ( $rs_cv['clients'] as $rs_client_group ) : ?>
+						<p class="rs-cv__client-group"><strong><?php echo esc_html( $rs_client_group['group'] ); ?></strong><span><?php echo esc_html( $rs_client_group['text'] ); ?></span></p>
+					<?php endforeach; ?>
+				</div>
+			</section>
+			<?php endif; ?>
 
 			<section class="rs-cv__row" aria-labelledby="rs-cv-tools-title">
 				<h3 class="rs-cv__h" id="rs-cv-tools-title"><?php echo esc_html( $rs_cv['labels']['open_source_tools'] ); ?> <small><?php echo esc_html( $rs_cv['labels']['tools_note'] ); ?></small></h3>
@@ -243,13 +278,14 @@ $rs_contact_icons = array(
 									<a class="rs-cv__tool-repo" href="<?php echo esc_url( $rs_repo[1] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $rs_repo[0] ); ?><?php echo $rs_icon_out; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static SVG. ?></a>
 								<?php endforeach; ?>
 							</div>
-							<span class="rs-cv__tool-kind"><?php echo esc_html( $rs_tool['kind'] ); ?></span>
-							<p class="rs-cv__tool-text"><?php echo esc_html( $rs_tool['text'] ); ?></p>
+							<?php if ( ! empty( $rs_tool['kind'] ) ) : ?><span class="rs-cv__tool-kind"><?php echo esc_html( $rs_tool['kind'] ); ?></span><?php endif; ?>
+							<?php if ( ! empty( $rs_tool['text'] ) ) : ?><p class="rs-cv__tool-text"><?php echo esc_html( $rs_tool['text'] ); ?></p><?php endif; ?>
 						</div>
 					<?php endforeach; ?>
 				</div>
 			</section>
 
+			<?php if ( ! empty( $rs_cv['skills'] ) ) : ?>
 			<section class="rs-cv__row" aria-labelledby="rs-cv-skills-title">
 				<h3 class="rs-cv__h" id="rs-cv-skills-title"><?php echo esc_html( $rs_cv['labels']['skills'] ); ?></h3>
 				<div class="rs-cv__skills">
@@ -265,6 +301,7 @@ $rs_contact_icons = array(
 					<?php endforeach; ?>
 				</div>
 			</section>
+			<?php endif; ?>
 
 			<section class="rs-cv__row" aria-labelledby="rs-cv-education-title">
 				<h3 class="rs-cv__h" id="rs-cv-education-title"><?php echo esc_html( $rs_cv['labels']['education'] ); ?></h3>
@@ -279,6 +316,15 @@ $rs_contact_icons = array(
 			<section class="rs-cv__row" aria-labelledby="rs-cv-languages-title">
 				<h3 class="rs-cv__h" id="rs-cv-languages-title"><?php echo esc_html( $rs_cv['labels']['languages'] ); ?></h3>
 				<p class="rs-cv__languages"><?php echo esc_html( $rs_cv['languages'] ); ?></p>
+			</section>
+			<?php endif; ?>
+
+			<?php /* No referee's contact details on the public page: the row
+			   says that references are available on request. */ ?>
+			<?php if ( ! empty( $rs_cv['references'] ) ) : ?>
+			<section class="rs-cv__row" aria-labelledby="rs-cv-references-title">
+				<h3 class="rs-cv__h" id="rs-cv-references-title"><?php echo esc_html( $rs_cv['labels']['references'] ); ?></h3>
+				<p class="rs-cv__languages"><?php echo esc_html( $rs_cv['references'] ); ?></p>
 			</section>
 			<?php endif; ?>
 		</article>

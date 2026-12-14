@@ -77,6 +77,42 @@
 	max-width: 44rem;
 }
 
+/* Six figures: one row of six on wide screens, two rows of three, then
+   three rows of two, so no figure is left alone on a line. */
+.rs-cv .rs-pf__stats {
+	display: grid;
+	grid-template-columns: repeat(6, minmax(0, 1fr));
+	gap: 1.5rem 2rem;
+}
+
+@media (max-width: 1099px) {
+	.rs-cv .rs-pf__stats {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+@media (max-width: 560px) {
+	.rs-cv .rs-pf__stats {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem 1.25rem;
+	}
+}
+
+/* The role I am looking for: one line set apart under the bio, with the
+   orange rule the print head has under the name. */
+.rs-cv__seeking {
+	max-width: 44rem;
+	margin: 1.1rem 0 0;
+	padding-left: 0.95rem;
+	border-left: 3px solid var(--pf-brand);
+	font-size: clamp(1rem, 1.5vw, 1.0625rem);
+	font-weight: 600;
+	line-height: 1.5;
+	letter-spacing: var(--rs-track);
+	color: var(--pf-text);
+	text-wrap: pretty;
+}
+
 /* The two section titles: the size of the portfolio's "Toolbox." */
 .rs-cv__showcase-title,
 .rs-cv__sheet-title {
@@ -209,6 +245,13 @@
 	transform: translate(2px, -2px);
 }
 
+/* Four cards (three reels and the work page) make one row of four. */
+@media (min-width: 1100px) {
+	.rs-cv__projects--four {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
 @media (max-width: 850px) {
 	.rs-cv__projects {
 		grid-template-columns: 1fr 1fr;
@@ -285,6 +328,13 @@
 /* The name and roles head the printed page; on screen the hero says them. */
 .rs-cv__head {
 	display: none;
+}
+
+.rs-cv__seeking-print {
+	margin: 1.6mm 0 0;
+	font-size: 9pt;
+	font-weight: 700;
+	color: var(--cv-text);
 }
 
 .rs-cv__row {
@@ -457,6 +507,103 @@ a.rs-cv__contact-item:focus-visible .rs-cv__contact-value {
 	line-height: 1.55;
 	color: var(--cv-text2);
 	text-wrap: pretty;
+}
+
+/* What I make: the nine kinds of work, three to a line on wide screens,
+   a hairline over each line, as the tools are laid out. */
+
+.rs-cv__make {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	column-gap: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.rs-cv__kind {
+	min-width: 0;
+	padding-block: 1.3rem;
+	border-top: 1px solid var(--cv-line-soft);
+}
+
+.rs-cv__kind:nth-child(-n + 3) {
+	padding-top: 0;
+	border-top: 0;
+}
+
+.rs-cv__kind-title {
+	margin: 0 0 0.35rem;
+	font-family: var(--rs-display);
+	font-size: 1.0625rem;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--cv-text);
+}
+
+.rs-cv__kind-text {
+	margin: 0;
+	font-size: 0.9375rem;
+	line-height: 1.55;
+}
+
+.rs-cv__kind-examples {
+	margin: 0.5rem 0 0;
+	font-size: 0.875rem;
+	line-height: 1.55;
+	color: var(--cv-muted);
+}
+
+.rs-cv__kind-examples strong {
+	font-weight: 600;
+	color: var(--cv-text2);
+}
+
+@media (max-width: 1099px) {
+	.rs-cv__make {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.rs-cv__kind:nth-child(3) {
+		padding-top: 1.3rem;
+		border-top: 1px solid var(--cv-line-soft);
+	}
+}
+
+@media (max-width: 639px) {
+	.rs-cv__make {
+		grid-template-columns: 1fr;
+	}
+
+	.rs-cv__kind:nth-child(2) {
+		padding-top: 1.3rem;
+		border-top: 1px solid var(--cv-line-soft);
+	}
+}
+
+/* Clients: each group's name over its list of names. */
+
+.rs-cv__clients {
+	display: grid;
+	gap: 1.25rem;
+	max-width: 48rem;
+}
+
+.rs-cv__client-group {
+	margin: 0;
+	font-size: 0.9375rem;
+	line-height: 1.6;
+}
+
+.rs-cv__client-group strong,
+.rs-cv__client-group span {
+	display: block;
+}
+
+.rs-cv__client-group strong {
+	margin-bottom: 0.25rem;
+	font-family: var(--rs-display);
+	font-size: 1.0625rem;
+	font-weight: 700;
+	line-height: 1.35;
+	color: var(--cv-text);
 }
 
 /* Highlights: each lead's figure set large, as on Apple's product pages. */
@@ -893,6 +1040,41 @@ a.rs-cv__contact-item:focus-visible .rs-cv__contact-value {
 		max-width: none;
 		font-size: 9.6pt;
 		font-weight: 400;
+	}
+
+	.rs-cv__make {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		column-gap: 5mm;
+	}
+
+	.rs-cv__kind {
+		padding-block: 2.2mm;
+		break-inside: avoid;
+	}
+
+	.rs-cv__kind:nth-child(-n + 3) {
+		padding-top: 0;
+		border-top: 0;
+	}
+
+	.rs-cv__kind-title,
+	.rs-cv__client-group strong {
+		font-size: 9.6pt;
+	}
+
+	.rs-cv__kind-text,
+	.rs-cv__client-group {
+		font-size: 8.8pt;
+	}
+
+	.rs-cv__kind-examples {
+		margin-top: 0.8mm;
+		font-size: 8pt;
+	}
+
+	.rs-cv__clients {
+		gap: 2mm;
+		max-width: none;
 	}
 
 	.rs-cv__hl {

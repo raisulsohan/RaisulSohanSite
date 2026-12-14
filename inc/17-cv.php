@@ -356,230 +356,21 @@ function rs_cv_highlight_parts( $lead ) {
  * @return array
  */
 function rs_cv_data( $post_id = 0 ) {
-	$defaults = array(
-		'name'       => 'Raisul Islam Sohan',
-		'roles'      => array( 'Motion Designer', '2D Animator', 'Creative Developer' ),
-		'location'   => 'Dhaka, Bangladesh',
-		'email'      => 'lettertosohan@gmail.com',
-		'phone'      => '+880 1775 860544',
-		'whatsapp'   => 'https://wa.me/8801775860544',
-		'updated'    => 'October 2026',
-
-		'links'      => array(
-			array( 'label' => 'raisulsohan.com', 'url' => '/portfolio/' ),
-			array( 'label' => 'linkedin.com/in/raisulsohan', 'url' => 'https://www.linkedin.com/in/raisulsohan/' ),
-			array( 'label' => 'github.com/raisulsohan', 'url' => 'https://github.com/raisulsohan' ),
-			array( 'label' => 'youtube.com/@nomolosfiles', 'url' => 'https://www.youtube.com/@nomolosfiles' ),
-			rs_cv_instagram_link(),
-			array( 'label' => 'Showreel 2026', 'url' => rs_showreel_url() ),
+	$defaults = array_merge(
+		array(
+			'name'     => 'Raisul Islam Sohan',
+			'location' => 'Dhaka, Bangladesh',
+			'email'    => 'lettertosohan@gmail.com',
+			'phone'    => '+880 1775 860544',
+			'whatsapp' => 'https://wa.me/8801775860544',
 		),
-
-		/* One sentence for the hero and the search result. */
-		'summary'    => 'Motion designer and 2D animator with 10+ years turning complex briefs into clear visual stories. I work from concept and storyboard through animation and sound, and build free tools that help creative teams move faster.',
-
-		'profile'    => rs_cv_channels_text( 'profile' ),
-
-		'stats'      => array(
-			array( 'label' => 'Years in motion', 'value' => '10+' ),
-			array( 'label' => 'Open-source tools', 'value' => '13' ),
-			array( 'label' => 'Documentary channels', 'value' => '2' ),
-			array( 'label' => 'Organisations served', 'value' => '12' ),
-		),
-
-		'highlights' => array(
-			array( 'lead' => '100% on-time delivery', 'text' => 'across Vidiosa client campaigns; a new storyboard-and-feedback workflow cut turnaround by 15%.' ),
-			array( 'lead' => '200K+ organic views', 'text' => 'on campaigns where I directed the creative, with measurable audience engagement.' ),
-			array( 'lead' => '13 free open-source tools', 'text' => rs_cv_channels_text( 'tools_highlight' ) ),
-			rs_cv_channels_text( 'channels_highlight' ),
-		),
-
-		'experience' => array(
-			array(
-				'title'   => 'Independent Motion Designer & Creative Developer',
-				'org'     => 'Self-employed',
-				'place'   => 'Dhaka, Bangladesh',
-				'dates'   => 'Apr 2026 – Present',
-				'bullets' => array(
-					rs_cv_channels_text( 'nomolos_bullet' ),
-					rs_cv_channels_text( 'biggan_bullet' ),
-					'Build and maintain thirteen free creative and desktop tools; built two bilingual PHP / JavaScript WordPress platforms: **bichitrobiggan.com** and **raisulsohan.com**.',
-				),
-			),
-			array(
-				'title'   => 'Project Manager',
-				'org'     => 'Vidiosa',
-				'place'   => 'Dhaka, Bangladesh',
-				'dates'   => 'Aug 2024 – Mar 2026',
-				'bullets' => array(
-					'Led animation and motion graphics for global SaaS and technology clients, from brief and storyboard through delivery.',
-					'Managed cross-functional teams, budgets, schedules and client reviews; delivered every campaign on time.',
-					'Introduced a storyboard-and-feedback workflow that cut turnaround by 15%; directed campaigns with 200K+ organic views.',
-				),
-			),
-			array(
-				'title'   => 'Senior Motion & Graphics Designer',
-				'org'     => 'JMI Group',
-				'place'   => 'Dhaka, Bangladesh',
-				'dates'   => 'Jan 2022 – Jul 2024',
-				'bullets' => array(
-					'Maintained a large industrial group\'s visual identity across social, web, email, brochures, advertising and print.',
-					'Produced campaign videos and presented 2D and 3D concepts to marketing and product teams.',
-					'Coordinated photographers, illustrators and copywriters across concurrent projects while keeping brand standards consistent.',
-				),
-			),
-			array(
-				'title'   => 'Senior Motion Graphics Designer & 2D Animator',
-				'org'     => 'Big Blue Communications',
-				'place'   => 'Bangladesh & UK',
-				'dates'   => 'Jan 2018 – Dec 2021',
-				'bullets' => array(
-					'Created explainers, infographic films, e-learning and social animation for development clients, from pitch and storyboard through final animation.',
-					'Delivered UNICEF Oky stories, twelve USAID infographic animations, a GIZ climate film and a 3D Mekong map film for Landell Mills.',
-					'Made multilingual app explainers for **ITF Seafarers\' Trust** and animation or interactive work for Awaj Foundation, the Dutch Embassy, HelpAge International and DAI.',
-				),
-			),
-			array(
-				'title'   => 'Video Editor & Animator',
-				'org'     => 'Think School (ThinkBangla)',
-				'place'   => 'Bangladesh & UK',
-				'dates'   => '2015 – 2017',
-				'bullets' => array(
-					rs_cv_channels_text( 'think_school_bullet' ),
-				),
-			),
-			array(
-				'title'   => 'Program Manager, Video Editor & Sports Journalist',
-				'org'     => 'Old Bay Media · BDSPORTSNEWS.COM',
-				'place'   => 'Dhaka',
-				'dates'   => '2010 – 2015',
-				'bullets' => array(
-					'**Old Bay Media (2013 – 2015):** built and ran Bangla Boi, managing its catalogue, publisher deals, service and delivery.',
-					'**BDSPORTSNEWS.COM (2010 – 2012):** reported from Sher-e-Bangla and interviewed national cricketers and footballers.',
-				),
-			),
-		),
-
-		'tools'      => array(
-			array(
-				'name' => 'LazyLord',
-				'links' => rs_cv_tool_links( 'LazyLord', 'lazylord', 'LazyLord' ),
-				'kind' => 'Adobe CEP panel + Figma plugin · TypeScript',
-				'text' => 'Transfers vector artwork between Figma, Photoshop, Illustrator and After Effects.',
-			),
-			rs_cv_tool_motion_and_typing(),
-			array(
-				'name' => 'LazyKick',
-				'links' => rs_cv_tool_links( 'LazyKick', 'lazykick', 'LazyKick' ),
-				'kind' => 'CEP panel · After Effects & Premiere Pro',
-				'text' => 'Paste images, add time-coded notes and import media folders in After Effects or Premiere.',
-			),
-			array(
-				'name' => 'Lazy-Image',
-				'links' => rs_cv_tool_links( 'Lazy-Image', 'lazy-image-ae', 'LazyImageGeneration' ),
-				'kind' => 'CEP extension · CDP browser automation',
-				'text' => 'Generate images inside After Effects or Premiere Pro without an API key.',
-			),
-			rs_cv_tool_lazyeditmirror(),
-			rs_cv_tool_lazymaplayers(),
-			rs_cv_tool_browser_extensions(),
-			rs_cv_tool_windows_apps(),
-		),
-
-		/* The reel first: it shows the whole range in a minute. */
-		'films'      => array(
-			rs_cv_showreel_film(),
-			array(
-				'title' => 'Nomolos',
-				'url'   => 'https://www.youtube.com/@nomolosfiles',
-				'meta'  => 'Animated documentary channel',
-				'text'  => rs_cv_channels_text( 'nomolos_film' ),
-			),
-			rs_cv_map_animation_film(),
-			rs_cv_lingopie_film(),
-			rs_cv_kfc_sniper_film(),
-			rs_cv_lazymaplayers_work(),
-		),
-
-		'skills'     => array(
-			array(
-				'group' => 'Motion & design',
-				'items' => array(
-					'After Effects (expert): Duik Angela and Joystick \'n Sliders rigging, expressions, 3D parallax',
-					'Premiere Pro, Cinema 4D, Audition',
-					'Illustrator, Photoshop, InDesign, Figma, Animate',
-					'Storyboarding, illustration, sound design, YouTube SEO',
-				),
-			),
-			array(
-				'group' => 'Code & automation',
-				'items' => array(
-					'JavaScript (ES6+), TypeScript, Node.js, Python, C# (Win32 API, WPF)',
-					'Adobe CEP, UXP, ExtendScript, ScriptUI; Figma Plugin API; Chrome extensions (Manifest V3)',
-					'PHP, WordPress theme architecture, HTML, CSS, Lottie',
-					'Git and GitHub, documentation, release management',
-				),
-			),
-			array(
-				'group' => 'Production & leadership',
-				'items' => array(
-					'Project management: ClickUp, Trello, Asana',
-					'Creative direction, scriptwriting, storyboard review',
-					'Client and stakeholder communication, budgeting, scheduling',
-					'AI-assisted research and scripting: Claude, ChatGPT, Gemini, Perplexity',
-				),
-			),
-		),
-
-		'education'  => array_merge(
-			rs_cv_school_education(),
-			array(
-				array( 'lead' => 'Continuing education', 'text' => 'Motion Design School, LinkedIn Learning, Skillshare (motion graphics, video editing, graphic design)' ),
-			)
-		),
-
-		'languages'  => 'Bengali (native) · English (professional)',
-		'linkedin_url' => 'https://www.linkedin.com/in/raisulsohan/',
-		'work_url'     => '/portfolio/',
-		'pdf_filename' => 'Raisul_Sohan_CV.pdf',
-		/* The same PDF on Google Drive, for reading it in the browser on any
-		   device; the file is replaced in Drive as a new version, so the link
-		   stays. Empty hides the button. */
-		'pdf_view_url' => 'https://drive.google.com/file/d/1VNQG-s9-xGC63K8xg_oR9VzhXIBGkCQb/view',
-		'pdf_attachment_id' => 0,
-		'pdf_attachment_blog_id' => 0,
-
-		'labels'       => array(
-			'hero_eyebrow'       => 'Curriculum vitae',
-			'download_pdf'       => 'Download PDF',
-			'view_pdf'           => 'View on Google Drive',
-			'print'              => 'Print',
-			'email'              => 'Email',
-			'whatsapp'           => 'WhatsApp',
-			'linkedin'           => 'LinkedIn',
-			'copy_email'         => 'Copy email address',
-			'selected_work'      => 'Selected work',
-			'showcase_title'     => 'Stories, motion & tools',
-			'showcase_intro'     => 'A few projects that show how I combine visual craft, storytelling and creative technology.',
-			'view_project'       => 'View project',
-			'sheet_aria_label'   => 'Curriculum vitae',
-			'sheet_title'        => 'Résumé',
-			'contact'            => 'Contact',
-			'location'           => 'Location',
-			'phone'              => 'Phone',
-			'website'            => 'Website',
-			'showreel'           => 'Showreel',
-			'profile'            => 'Profile',
-			'highlights'         => 'Highlights',
-			'experience'         => 'Experience',
-			'open_source_tools'  => 'Open-source tools',
-			'tools_note'         => 'all free',
-			'skills'             => 'Skills',
-			'education'          => 'Education',
-			'languages'          => 'Languages',
-			'updated_prefix'     => 'Last updated',
-			'also_pdf'           => 'Also as a PDF',
-			'see_work'           => 'See the work',
-		),
+		rs_cv_2026_content(),
+		array(
+			'linkedin_url'           => 'https://www.linkedin.com/in/raisulsohan/',
+			'pdf_attachment_id'      => 0,
+			'pdf_attachment_blog_id' => 0,
+			'labels'                 => rs_cv_default_labels(),
+		)
 	);
 
 	$post_id = $post_id ? absint( $post_id ) : absint( get_queried_object_id() );
@@ -614,6 +405,307 @@ function rs_cv_data( $post_id = 0 ) {
 	}
 
 	return $data;
+}
+
+/**
+ * The CV's text as Raisul_Sohan_CV_2026.pdf says it (December 2026), for
+ * the defaults and for rs_cv_2026_v1(), which puts it into a saved CV.
+ *
+ * Two differences from the PDF, on purpose: the referee's email and phone
+ * are not on the public page (the References row says they are available
+ * on request), and the tools keep their links to their project pages.
+ * Nomolos and FumbledFiles are the channels of my own; Bichitro Biggan is
+ * Dr Tanvir Hossain's platform, which I make videos and the website for.
+ *
+ * @return array
+ */
+function rs_cv_2026_content() {
+	return array(
+		'roles'      => array( 'Motion Designer', '2D & 3D Animator' ),
+		'updated'    => 'December 2026',
+		'seeking'    => 'Seeking a full-time motion design role in Australia and ready to relocate. Will need employer visa sponsorship.',
+
+		'links'      => array(
+			array( 'label' => 'raisulsohan.com/en/work', 'url' => 'https://raisulsohan.com/en/work/' ),
+			array( 'label' => 'linkedin.com/in/raisulsohan', 'url' => 'https://www.linkedin.com/in/raisulsohan/' ),
+			array( 'label' => 'github.com/raisulsohan', 'url' => 'https://github.com/raisulsohan' ),
+		),
+
+		/* The first two sentences of the profile, for the hero and the search result. */
+		'summary'    => 'Motion designer and animator with more than ten years of experience. I make explainer and documentary videos, map animations, 3D scenes, character animation, social media reels, logo reveals and brand films.',
+
+		'profile'    => 'Motion designer and animator with more than ten years of experience. I make explainer and documentary videos, map animations, 3D scenes, character animation, social media reels, logo reveals and brand films. My clients include YouTube channels, production studios, brands, and international development organisations such as UNICEF, USAID, GIZ, UNDP, the World Bank and WHO. I can take a video from script and storyboard to final animation and sound, and I deliver on time. I work mainly in After Effects, Cinema 4D, Premiere Pro, Illustrator and Photoshop, and I also build free tools for After Effects, Premiere Pro and Figma that make motion work faster.',
+
+		'stats'      => array(
+			array( 'label' => 'Years in motion design', 'value' => '10+' ),
+			array( 'label' => 'Published pieces since 2020', 'value' => '155' ),
+			array( 'label' => 'Documentaries and explainers', 'value' => '71' ),
+			array( 'label' => 'Map animations', 'value' => '29' ),
+			array( 'label' => 'Organisations served in development work', 'value' => '12' ),
+			array( 'label' => 'Free tools I built', 'value' => '13' ),
+		),
+
+		/* The PDF has no highlights or skills; the template leaves out an empty row. */
+		'highlights' => array(),
+		'skills'     => array(),
+
+		/* What I make: the nine kinds of motion work, each with examples. */
+		'make'       => array(
+			array(
+				'title'    => 'Explainer & business documentaries',
+				'text'     => 'Voice-over explainers in 3D, paper-collage and cinematic styles, from 4 to 24 scenes.',
+				'examples' => 'Stellantis: 14 Brands, One Fall · Wirecard: The Man Who Vanished · Gillette in paper cut-outs · Casamigos Fell Off a Cliff · Revolut and the 265 Alarms',
+			),
+			array(
+				'title'    => 'Map animation',
+				'text'     => 'War fronts, flight routes, pipelines, city geography and 3D satellite news maps, in 13 map styles.',
+				'examples' => 'How Ukraine Changed War (24 scenes) · From Sylhet to London · Breaking News: Strait of Hormuz · The Story of Mercedes-Benz · Bahrain: An Island With No Rivers',
+			),
+			array(
+				'title'    => '3D animation & VFX',
+				'text'     => '3D aircraft, vehicles, cities and anatomy, plus visual effects on live-action footage.',
+				'examples' => 'Learjet 60: The Last Return · AI Cancer Vaccines · The Line: A City in the Desert · Inside the Body: Gym VFX · 3D Showreel 2026',
+			),
+			array(
+				'title'    => 'Long-form YouTube documentaries',
+				'text'     => 'Full episodes of 9 to 24 minutes on history, true crime and megaprojects, researched and animated.',
+				'examples' => 'Silk Road: One Careless Slip · BTK: Caught by a Floppy Disk · Pearl Harbor · The Hunt Brothers and Silver · NEOM: What Has Been Built So Far',
+			),
+			array(
+				'title'    => 'Social reels & video editing',
+				'text'     => 'Weekly vertical reels for brands, and long YouTube edits with motion graphics and colour grading.',
+				'examples' => 'Divaniz and K-Beauty Mart skincare reels · Mozaire fashion shoot · AurovixSoft software promos · Six-Player Give and Go football drill · 25-minute Google Ads tutorials',
+			),
+			array(
+				'title'    => 'Character & 2D animation',
+				'text'     => 'Rigged characters, brand films, lyric videos and story animation.',
+				'examples' => 'Mock & Proper brand film · Mondo Lage lyric video · The Number Above Your Head · KFC Sniper spec ad, drawn in code · Seen by Sound: The Sperm Whale',
+			),
+			array(
+				'title'    => 'Logo reveals & intros',
+				'text'     => 'Short animated logos, stings and podcast openers.',
+				'examples' => 'Fathers & Figures podcast intro and outro · The Line Breaker logo sting · Nomolos, Bichitro Biggan and FumbledFiles logo reveals',
+			),
+			array(
+				'title'    => 'Development & e-learning films',
+				'text'     => 'Explainers, infographic films and app explainers for NGOs and donors, in several languages.',
+				'examples' => 'UNICEF Oky stories · 12 USAID infographic animations · GIZ climate film · 3D Mekong map film for Landell Mills · ITF Seafarers\' Trust app explainers',
+			),
+			array(
+				'title'    => 'Product & app promos',
+				'text'     => 'Promo videos built from the client\'s voice-over and screen recordings, timed word by word.',
+				'examples' => 'Lingopie language-learning promo (4K, 16:9 and 4:5) · Odoo sponsor segment · 11 promos for my own After Effects and Windows tools',
+			),
+		),
+
+		/* Watch my work: the three reels and the full work page. */
+		'films'      => array(
+			array(
+				'title' => 'Showreel 2026',
+				'url'   => rs_showreel_url(),
+				'meta'  => 'Showreel · 1:00',
+				'text'  => '24 pieces in 60 seconds: documentary, maps, 3D, character and UI motion.',
+			),
+			array(
+				'title' => '3D Showreel 2026',
+				'url'   => 'https://raisulsohan.com/en/wp-content/uploads/rs-work/24-showreel/main.html',
+				'meta'  => '3D showreel',
+				'text'  => '3D scenes, characters and anatomy.',
+			),
+			array(
+				'title' => 'Map Animation Showreel',
+				'url'   => '/map-animation-demo/',
+				'meta'  => 'Map animation',
+				'text'  => '13 map styles, from war fronts to flight routes.',
+			),
+			array(
+				'title' => 'Full work page',
+				'url'   => '/work/',
+				'meta'  => 'All work',
+				'text'  => 'All 155 pieces, with filters by type of work.',
+			),
+		),
+
+		'experience' => array(
+			array(
+				'title'   => 'Freelance Motion Designer & Animator',
+				'org'     => '',
+				'place'   => 'Dhaka',
+				'dates'   => 'Apr 2026 – Present',
+				'bullets' => array(
+					'Animate voice-over explainers and documentaries for YouTube channels and studios, working with production partners and direct clients in Bangladesh and abroad.',
+					'Make weekly social media reels for skincare and beauty brands (Divaniz, K-Beauty Mart), and football drill reels for an international client.',
+					'Since October 2025, make science videos for Facebook and YouTube and build the website for Bichitro Biggan, a Bengali science communication platform led by Dr Tanvir Hossain.',
+					'Run my own animated documentary channels, **Nomolos** (history) and **FumbledFiles** (true crime): research, script, illustration, animation and sound design.',
+					'Build and maintain 13 free tools for After Effects, Premiere Pro, Figma, Chrome and Windows, and two bilingual WordPress sites (**bichitrobiggan.com** and **raisulsohan.com**).',
+				),
+			),
+			array(
+				'title'   => 'Project Manager',
+				'org'     => 'Vidiosa',
+				'place'   => 'Dhaka',
+				'dates'   => 'Aug 2024 – Mar 2026',
+				'bullets' => array(
+					'Led animation and motion graphics for global SaaS and tech clients, from brief and storyboard to delivery.',
+					'Managed teams, budgets, schedules and client reviews; delivered every campaign on time.',
+					'Introduced a storyboard-and-feedback workflow that cut turnaround by 15%; directed campaigns with 200K+ organic views.',
+				),
+			),
+			array(
+				'title'   => 'Senior Motion & Graphics Designer',
+				'org'     => 'JMI Group',
+				'place'   => 'Dhaka',
+				'dates'   => 'Jan 2022 – Jul 2024',
+				'bullets' => array(
+					'Kept a large industrial group\'s visual identity consistent across social, web, email, brochures, advertising and print.',
+					'Produced campaign videos and presented 2D and 3D concepts to marketing and product teams.',
+				),
+			),
+			array(
+				'title'   => 'Senior Motion Graphics Designer & 2D Animator',
+				'org'     => 'Big Blue Communications',
+				'place'   => 'Bangladesh & UK',
+				'dates'   => 'Jan 2018 – Dec 2021',
+				'bullets' => array(
+					'Created explainers, infographic films, e-learning and social animation for development clients, from pitch and storyboard to final animation.',
+					'Clients included UNICEF, USAID, GIZ, Landell Mills, ITF Seafarers\' Trust, Awaj Foundation, the Dutch Embassy, HelpAge International and DAI.',
+				),
+			),
+			array(
+				'title'   => 'Video Editor & Animator',
+				'org'     => 'Think School (ThinkBangla)',
+				'place'   => 'Bangladesh & UK',
+				'dates'   => '2015 – 2017',
+				'bullets' => array(
+					'Edited and animated 20+ educational videos on Bangladesh\'s science, history and culture, including storyboards and YouTube SEO.',
+				),
+			),
+			array(
+				'title'   => 'Program Manager, Video Editor & Sports Journalist',
+				'org'     => 'Old Bay Media · BDSPORTSNEWS.COM',
+				'place'   => '',
+				'dates'   => '2010 – 2015',
+				'bullets' => array(
+					'Built and ran the Bangla Boi platform; earlier reported on cricket and football from Sher-e-Bangla stadium.',
+				),
+			),
+		),
+
+		'clients'    => array(
+			array( 'group' => 'Development', 'text' => 'UNICEF · USAID · GIZ · UNDP · World Bank · WHO · Landell Mills · ITF Seafarers\' Trust · HelpAge International · DAI · Awaj Foundation · Dutch Embassy' ),
+			array( 'group' => 'Brands and companies', 'text' => 'Lingopie · Divaniz · K-Beauty Mart · Mock & Proper · Mozaire · AurovixSoft · Broadline · Yourgreenhouse · Fathers & Figures' ),
+		),
+
+		'tools'      => array(
+			array(
+				'name'  => 'LazyMapLayers',
+				'links' => rs_cv_tool_links( 'LazyMapLayers', 'lazymaplayers', 'LazyMapLayers' ),
+				'kind'  => '',
+				'text'  => 'After Effects panel for frame-exact map animation: flights, 3D cities, data maps.',
+			),
+			array(
+				'name'  => 'LazyLord',
+				'links' => rs_cv_tool_links( 'LazyLord', 'lazylord', 'LazyLord' ),
+				'kind'  => '',
+				'text'  => 'Moves vector artwork between Figma, Photoshop, Illustrator and After Effects.',
+			),
+			array(
+				'name'  => 'LazyMotionToolkit · LazyTyper',
+				'links' => array(
+					array( 'label' => 'LazyMotionToolkit', 'url' => '/portfolio/lazymotiontoolkit/' ),
+					array( 'label' => 'LazyTyper', 'url' => '/portfolio/lazytyper/' ),
+				),
+				'kind'  => '',
+				'text'  => 'Nine After Effects tools, plus typing rigs that type like a person.',
+			),
+			array(
+				'name'  => 'LazyKick · Lazy-Image',
+				'links' => array(
+					array( 'label' => 'LazyKick', 'url' => '/portfolio/lazykick/' ),
+					array( 'label' => 'Lazy-Image', 'url' => '/portfolio/lazy-image-ae/' ),
+				),
+				'kind'  => '',
+				'text'  => 'Paste images, notes and media into After Effects and Premiere; make images inside them.',
+			),
+			array(
+				'name'  => 'LazyEditMirror',
+				'links' => rs_cv_tool_links( 'LazyEditMirror', 'lazyeditmirror', 'LazyEditMirror' ),
+				'kind'  => '',
+				'text'  => 'Premiere Pro panel that copies a front-camera edit to the side camera by audio sync.',
+			),
+			array(
+				'name'  => 'Chrome and Windows apps',
+				'links' => array(
+					array( 'label' => 'LazyScroll', 'url' => '/portfolio/lazyscroll/' ),
+					array( 'label' => 'LazySnap', 'url' => '/portfolio/lazysnap/' ),
+					array( 'label' => 'LazyRuler', 'url' => '/portfolio/lazyruler/' ),
+					array( 'label' => 'LazyPin', 'url' => '/portfolio/lazypin/' ),
+					array( 'label' => 'Lazy Cat Companion', 'url' => '/portfolio/lazycatcompanion/' ),
+					array( 'label' => 'lazyFinds', 'url' => '/portfolio/lazyfinds/' ),
+				),
+				'kind'  => 'Chrome and Windows apps',
+				'text'  => '',
+			),
+		),
+
+		'education'  => array(
+			array( 'lead' => 'HSC, Science', 'text' => 'Bangladesh Open University' ),
+			array( 'lead' => 'SSC, Science', 'text' => 'Motijheel Model High School & College, Dhaka' ),
+			array( 'lead' => 'Courses', 'text' => 'Motion Design School, LinkedIn Learning, Skillshare (motion graphics, video editing, graphic design)' ),
+		),
+
+		'languages'    => 'Bengali (native) · English (professional)',
+		'references'   => 'References available on request.',
+		'work_url'     => '/work/',
+		'pdf_filename' => 'Raisul_Sohan_CV_2026.pdf',
+		/* The old PDF's copy on Google Drive; empty hides the button until
+		   the 2026 PDF is there as a new version of that file. */
+		'pdf_view_url' => '',
+	);
+}
+
+/**
+ * The page's labels and button texts.
+ *
+ * @return array
+ */
+function rs_cv_default_labels() {
+	return array(
+		'hero_eyebrow'      => 'Curriculum vitae',
+		'download_pdf'      => 'Download PDF',
+		'view_pdf'          => 'View on Google Drive',
+		'print'             => 'Print',
+		'email'             => 'Email',
+		'whatsapp'          => 'WhatsApp',
+		'linkedin'          => 'LinkedIn',
+		'copy_email'        => 'Copy email address',
+		'selected_work'     => 'Watch my work',
+		'showcase_title'    => 'Reels and the full work page',
+		'showcase_intro'    => 'Three short reels show the range in a minute or less; the work page holds every piece.',
+		'view_project'      => 'Watch',
+		'sheet_aria_label'  => 'Curriculum vitae',
+		'sheet_title'       => 'Résumé',
+		'contact'           => 'Contact',
+		'location'          => 'Location',
+		'phone'             => 'Phone',
+		'website'           => 'Portfolio',
+		'showreel'          => 'Showreel',
+		'profile'           => 'Profile',
+		'what_i_make'       => 'What I make',
+		'examples'          => 'Examples',
+		'highlights'        => 'Highlights',
+		'experience'        => 'Experience',
+		'clients'           => 'Clients and organisations',
+		'open_source_tools' => 'Tools I built for motion designers',
+		'tools_note'        => 'all free',
+		'skills'            => 'Skills',
+		'education'         => 'Education',
+		'languages'         => 'Languages',
+		'references'        => 'References',
+		'updated_prefix'    => 'Last updated',
+		'also_pdf'          => 'Also as a PDF',
+		'see_work'          => 'See the work',
+	);
 }
 
 /* =========================================================================
@@ -764,6 +856,7 @@ function rs_cv_render_editor_box( $post ) {
 	rs_cv_editor_field( 'pdf_view_url', 'PDF on Google Drive (view link; empty hides the button)', $cv['pdf_view_url'], 'url' );
 	rs_cv_editor_field( 'summary', 'Short summary', $cv['summary'], 'textarea', true );
 	rs_cv_editor_field( 'profile', 'Profile', $cv['profile'], 'textarea', true );
+	rs_cv_editor_field( 'seeking', 'The line about the role I am looking for (empty hides it)', $cv['seeking'], 'textarea', true );
 	$pdf_attachment = rs_cv_pdf_attachment( $cv['pdf_attachment_id'], $cv['pdf_attachment_blog_id'] );
 	echo '</div><div class="rs-cv-editor__pdf"><input type="hidden" name="rs_cv_data[pdf_attachment_id]" value="' . esc_attr( absint( $cv['pdf_attachment_id'] ) ) . '" data-cv-pdf-id><input type="hidden" name="rs_cv_data[pdf_attachment_blog_id]" value="' . esc_attr( absint( $cv['pdf_attachment_blog_id'] ) ) . '" data-cv-pdf-blog-id><span data-cv-pdf-status>';
 	if ( $pdf_attachment ) {
@@ -782,9 +875,10 @@ function rs_cv_render_editor_box( $post ) {
 		'sheet_aria_label' => 'CV sheet screen-reader label', 'sheet_title' => 'CV sheet title',
 		'contact' => 'Contact heading', 'location' => 'Location label', 'phone' => 'Phone label',
 		'website' => 'Website link label', 'showreel' => 'Showreel link label', 'profile' => 'Profile heading',
-		'highlights' => 'Highlights heading', 'experience' => 'Experience heading',
+		'what_i_make' => 'What I make heading', 'examples' => 'Examples label',
+		'highlights' => 'Highlights heading', 'experience' => 'Experience heading', 'clients' => 'Clients heading',
 		'open_source_tools' => 'Tools heading', 'tools_note' => 'Tools note', 'skills' => 'Skills heading',
-		'education' => 'Education heading', 'languages' => 'Languages heading',
+		'education' => 'Education heading', 'languages' => 'Languages heading', 'references' => 'References heading',
 		'updated_prefix' => 'Last updated prefix', 'also_pdf' => 'PDF link label', 'see_work' => 'Portfolio link label',
 	);
 	foreach ( $label_fields as $key => $label ) {
@@ -798,15 +892,24 @@ function rs_cv_render_editor_box( $post ) {
 	rs_cv_editor_repeater( 'highlights', 'Highlight', $cv['highlights'], array( 'lead' => array( 'label' => 'Bold lead' ), 'text' => array( 'label' => 'Description', 'type' => 'textarea', 'wide' => true ) ) );
 	echo '</details>';
 
-	echo '<details class="rs-cv-editor__section"><summary>Experience</summary>';
+	echo '<details class="rs-cv-editor__section"><summary>What I make</summary>';
+	rs_cv_editor_repeater( 'make', 'Kind of work', $cv['make'], array(
+		'title' => array( 'label' => 'Title' ),
+		'text' => array( 'label' => 'Description', 'type' => 'textarea', 'wide' => true ),
+		'examples' => array( 'label' => 'Examples (separate them with ·)', 'type' => 'textarea', 'wide' => true ),
+	) );
+	echo '</details>';
+
+	echo '<details class="rs-cv-editor__section"><summary>Experience and clients</summary>';
 	rs_cv_editor_repeater( 'experience', 'Position', $cv['experience'], array(
 		'title' => array( 'label' => 'Role title' ), 'org' => array( 'label' => 'Organisation' ),
 		'place' => array( 'label' => 'Location' ), 'dates' => array( 'label' => 'Dates' ),
 		'bullets' => array( 'label' => 'Description bullets (one per line)', 'type' => 'textarea', 'wide' => true, 'lines' => true ),
 	) );
+	rs_cv_editor_repeater( 'clients', 'Client group', $cv['clients'], array( 'group' => array( 'label' => 'Group' ), 'text' => array( 'label' => 'Names (separate them with ·)', 'type' => 'textarea', 'wide' => true ) ) );
 	echo '</details>';
 
-	echo '<details class="rs-cv-editor__section"><summary>Selected work and open-source tools</summary>';
+	echo '<details class="rs-cv-editor__section"><summary>Watch my work and tools</summary>';
 	rs_cv_editor_repeater( 'films', 'Project', $cv['films'], array(
 		'title' => array( 'label' => 'Project title' ), 'url' => array( 'label' => 'URL or site path' ),
 		'meta' => array( 'label' => 'Category / details', 'wide' => true ), 'text' => array( 'label' => 'Description', 'type' => 'textarea', 'wide' => true ),
@@ -824,6 +927,7 @@ function rs_cv_render_editor_box( $post ) {
 	) );
 	rs_cv_editor_repeater( 'education', 'Education item', $cv['education'], array( 'lead' => array( 'label' => 'Qualification' ), 'text' => array( 'label' => 'Institution / details', 'type' => 'textarea', 'wide' => true ) ) );
 	rs_cv_editor_field( 'languages', 'Languages', $cv['languages'], 'textarea', true );
+	rs_cv_editor_field( 'references', 'References (shown as written; empty hides the row)', $cv['references'], 'textarea', true );
 	echo '</details></div>';
 }
 
@@ -925,7 +1029,7 @@ function rs_cv_save_editor_data( $post_id, $post ) {
 	if ( isset( $input['email'] ) && is_scalar( $input['email'] ) ) {
 		$clean['email'] = sanitize_email( $input['email'] );
 	}
-	foreach ( array( 'summary', 'profile', 'languages' ) as $key ) {
+	foreach ( array( 'summary', 'profile', 'seeking', 'languages', 'references' ) as $key ) {
 		if ( isset( $input[ $key ] ) && is_scalar( $input[ $key ] ) ) {
 			$clean[ $key ] = sanitize_textarea_field( $input[ $key ] );
 		}
@@ -945,7 +1049,9 @@ function rs_cv_save_editor_data( $post_id, $post ) {
 		'links'      => array( 'label' => 'text', 'url' => 'url' ),
 		'stats'      => array( 'value' => 'text', 'label' => 'text' ),
 		'highlights' => array( 'lead' => 'text', 'text' => 'textarea' ),
+		'make'       => array( 'title' => 'text', 'text' => 'textarea', 'examples' => 'textarea' ),
 		'experience' => array( 'title' => 'text', 'org' => 'text', 'place' => 'text', 'dates' => 'text', 'bullets' => 'lines' ),
+		'clients'    => array( 'group' => 'text', 'text' => 'textarea' ),
 		'tools'      => array( 'name' => 'text', 'links' => array( 'label' => 'text', 'url' => 'url' ), 'kind' => 'text', 'text' => 'textarea' ),
 		'films'      => array( 'title' => 'text', 'url' => 'url', 'meta' => 'text', 'text' => 'textarea' ),
 		'skills'     => array( 'group' => 'text', 'items' => 'lines' ),
@@ -2913,3 +3019,81 @@ function rs_cv_education_hsc_v3() {
 	update_site_option( $flag, 1 );
 }
 add_action( 'init', 'rs_cv_education_hsc_v3', 40 );
+
+/**
+ * Put the December 2026 CV (Raisul_Sohan_CV_2026.pdf) into a saved CV,
+ * once (9.15.0).
+ *
+ * Unlike the updates above, this one replaces the text whole: the new CV
+ * is a rewrite, and the page must say what the PDF says. Every content key
+ * of rs_cv_2026_content() takes the new text; contact details (name, mail,
+ * phone, WhatsApp) stay as saved. A label still at the text this theme
+ * first wrote takes the new one; a label edited by hand keeps the edit. A
+ * PDF chosen from the Media Library is let go, so the button downloads the
+ * 2026 PDF bundled with the theme.
+ *
+ * @param array $saved Saved CV data, changed in place.
+ * @return bool Whether anything changed.
+ */
+function rs_cv_apply_2026_v1( &$saved ) {
+	$before = $saved;
+
+	foreach ( rs_cv_2026_content() as $key => $value ) {
+		$saved[ $key ] = $value;
+	}
+
+	$old_labels = array(
+		'selected_work'     => 'Selected work',
+		'showcase_title'    => 'Stories, motion & tools',
+		'showcase_intro'    => 'A few projects that show how I combine visual craft, storytelling and creative technology.',
+		'view_project'      => 'View project',
+		'website'           => 'Website',
+		'open_source_tools' => 'Open-source tools',
+	);
+	$new_labels = rs_cv_default_labels();
+	if ( isset( $saved['labels'] ) && is_array( $saved['labels'] ) ) {
+		foreach ( $old_labels as $key => $old ) {
+			if ( isset( $saved['labels'][ $key ] ) && $old === $saved['labels'][ $key ] ) {
+				$saved['labels'][ $key ] = $new_labels[ $key ];
+			}
+		}
+	}
+
+	$saved['pdf_attachment_id']      = 0;
+	$saved['pdf_attachment_blog_id'] = 0;
+
+	return $before !== $saved;
+}
+
+/**
+ * Run rs_cv_apply_2026_v1() on the saved CV, once. A CV that was never
+ * saved shows the defaults, which already carry it.
+ */
+function rs_cv_2026_v1() {
+	$flag = 'rs_cv_2026_v1';
+	if ( get_site_option( $flag ) ) {
+		return;
+	}
+
+	$page  = null;
+	$saved = false;
+	if ( is_multisite() ) {
+		$saved = rs_cv_saved_data();
+	} else {
+		$page  = get_page_by_path( 'cv', OBJECT, 'page' );
+		$saved = $page ? get_post_meta( $page->ID, '_rs_cv_data', true ) : false;
+	}
+
+	if ( is_array( $saved ) && rs_cv_apply_2026_v1( $saved ) ) {
+		if ( is_multisite() ) {
+			update_site_option( 'rs_cv_shared_data_v1', $saved );
+		} elseif ( $page ) {
+			update_post_meta( $page->ID, '_rs_cv_data', $saved );
+		}
+
+		rs_cv_purge_network_caches();
+	}
+
+	update_site_option( $flag, 1 );
+}
+add_action( 'init', 'rs_cv_2026_v1', 41 );
