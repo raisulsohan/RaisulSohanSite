@@ -535,7 +535,7 @@ function rs_cv_2026_content() {
 				'bullets' => array(
 					'Animate voice-over explainers and documentaries for YouTube channels and studios, working with production partners and direct clients in Bangladesh and abroad.',
 					'Make weekly social media reels for skincare and beauty brands (Divaniz, K-Beauty Mart). In 2026, edited football drill reels for AppaVision Media (USA).',
-					'Since October 2025, make science videos for Facebook and YouTube and build the website for Bichitro Biggan, a Bengali science communication platform led by Dr Tanvir Hossain.',
+					'Since October 2025, make science videos for Facebook and YouTube and build the website for Bichitro Biggan, a Bengali and English dual-language science communication platform led by Dr Tanvir Hossain.',
 					'Run my own animated documentary channels, **Nomolos** (history) and **FumbledFiles** (true crime): research, script, illustration, animation and sound design.',
 					'Build and maintain 13 free tools for After Effects, Premiere Pro, Figma, Chrome and Windows, and two bilingual WordPress sites (**bichitrobiggan.com** and **raisulsohan.com**).',
 				),
@@ -3201,3 +3201,62 @@ function rs_cv_2026_v2() {
 	update_site_option( $flag, 1 );
 }
 add_action( 'init', 'rs_cv_2026_v2', 42 );
+
+/**
+ * Bichitro Biggan is a Bengali and English platform now (9.16.1): the
+ * freelance bullet that called it a Bengali one takes the new words, once,
+ * wherever a saved CV still has the old line word for word.
+ */
+function rs_cv_2026_v3() {
+	$flag = 'rs_cv_2026_v3';
+	if ( get_site_option( $flag ) ) {
+		return;
+	}
+
+	$page  = null;
+	$saved = false;
+	if ( is_multisite() ) {
+		$saved = rs_cv_saved_data();
+	} else {
+		$page  = get_page_by_path( 'cv', OBJECT, 'page' );
+		$saved = $page ? get_post_meta( $page->ID, '_rs_cv_data', true ) : false;
+	}
+
+	if ( is_array( $saved ) && rs_cv_apply_2026_v3( $saved ) ) {
+		if ( is_multisite() ) {
+			update_site_option( 'rs_cv_shared_data_v1', $saved );
+		} elseif ( $page ) {
+			update_post_meta( $page->ID, '_rs_cv_data', $saved );
+		}
+
+		rs_cv_purge_network_caches();
+	}
+
+	update_site_option( $flag, 1 );
+}
+add_action( 'init', 'rs_cv_2026_v3', 43 );
+
+/**
+ * The change rs_cv_2026_v3() makes, on saved CV data.
+ *
+ * @param array $saved Saved CV data, changed in place.
+ * @return bool Whether anything changed.
+ */
+function rs_cv_apply_2026_v3( &$saved ) {
+	$changed = false;
+	if ( empty( $saved['experience'] ) || ! is_array( $saved['experience'] ) ) {
+		return false;
+	}
+	foreach ( $saved['experience'] as $i => $job ) {
+		if ( empty( $job['bullets'] ) || ! is_array( $job['bullets'] ) ) {
+			continue;
+		}
+		foreach ( $job['bullets'] as $j => $bullet ) {
+			if ( is_string( $bullet ) && false !== strpos( $bullet, 'a Bengali science communication platform' ) ) {
+				$saved['experience'][ $i ]['bullets'][ $j ] = str_replace( 'a Bengali science communication platform', 'a Bengali and English dual-language science communication platform', $bullet );
+				$changed = true;
+			}
+		}
+	}
+	return $changed;
+}
