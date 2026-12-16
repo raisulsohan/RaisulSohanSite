@@ -423,7 +423,7 @@ function rs_cv_2026_content() {
 	return array(
 		'roles'      => array( 'Motion Designer', '2D & 3D Animator' ),
 		'updated'    => 'December 2026',
-		'seeking'    => 'Seeking a full-time motion design role in Australia and ready to relocate. Will need employer visa sponsorship.',
+		'seeking'    => 'Seeking a full-time motion design role in Australia and ready to relocate.',
 
 		'links'      => array(
 			array( 'label' => 'raisulsohan.com/en/work', 'url' => 'https://raisulsohan.com/en/work/' ),
@@ -3235,6 +3235,54 @@ function rs_cv_2026_v3() {
 	update_site_option( $flag, 1 );
 }
 add_action( 'init', 'rs_cv_2026_v3', 43 );
+
+/**
+ * The line under the bio drops its last sentence (9.16.2): a saved CV that
+ * still has the line word for word takes the shorter one, once.
+ */
+function rs_cv_2026_v4() {
+	$flag = 'rs_cv_2026_v4';
+	if ( get_site_option( $flag ) ) {
+		return;
+	}
+
+	$page  = null;
+	$saved = false;
+	if ( is_multisite() ) {
+		$saved = rs_cv_saved_data();
+	} else {
+		$page  = get_page_by_path( 'cv', OBJECT, 'page' );
+		$saved = $page ? get_post_meta( $page->ID, '_rs_cv_data', true ) : false;
+	}
+
+	if ( is_array( $saved ) && rs_cv_apply_2026_v4( $saved ) ) {
+		if ( is_multisite() ) {
+			update_site_option( 'rs_cv_shared_data_v1', $saved );
+		} elseif ( $page ) {
+			update_post_meta( $page->ID, '_rs_cv_data', $saved );
+		}
+
+		rs_cv_purge_network_caches();
+	}
+
+	update_site_option( $flag, 1 );
+}
+add_action( 'init', 'rs_cv_2026_v4', 44 );
+
+/**
+ * The change rs_cv_2026_v4() makes, on saved CV data.
+ *
+ * @param array $saved Saved CV data, changed in place.
+ * @return bool Whether anything changed.
+ */
+function rs_cv_apply_2026_v4( &$saved ) {
+	$old = 'Seeking a full-time motion design role in Australia and ready to relocate. Will need employer visa sponsorship.';
+	if ( isset( $saved['seeking'] ) && $old === $saved['seeking'] ) {
+		$saved['seeking'] = rs_cv_2026_content()['seeking'];
+		return true;
+	}
+	return false;
+}
 
 /**
  * The change rs_cv_2026_v3() makes, on saved CV data.

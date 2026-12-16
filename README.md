@@ -2,7 +2,7 @@
 
 [![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg?logo=wordpress&logoColor=white)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg?logo=php&logoColor=white)](https://php.net)
-[![Version](https://img.shields.io/badge/Version-9.16.1-0080ff.svg)](style.css)
+[![Version](https://img.shields.io/badge/Version-9.16.2-0080ff.svg)](style.css)
 [![Zero-Plugin Architecture](https://img.shields.io/badge/Plugins-0%20(Built--in)-success.svg)](#how-it-works)
 [![Responsive](https://img.shields.io/badge/Responsive-Mobile%20%26%20Desktop-brightgreen.svg)](#how-it-works)
 
@@ -16,6 +16,7 @@ A beautifully crafted, bespoke WordPress theme designed and built by Raisul Soha
 
 - **9.16.0: Referees, and AppaVision Media.** The freelance position's second line now names the football drill reels edited for AppaVision Media (USA) in 2026. *References* becomes *Referees*, with two entries side by side (one over the other on phones): Dr Tanvir Hossain (title and how we work together, but no email or phone on the page) and Sulayman (Suly) Sanyang, Founder of AppaVision Media, with his email. The bundled PDF is the new `Raisul_Sohan_CV_2026.pdf`, with Dr Hossain's contact line replaced by "Contact details: available on request", as before. `rs_cv_2026_v2()` puts this into the saved CV once; the dashboard editor has a *Referee* list. Both editions read the same CV, so `/cv/` and `/en/cv/` change together.
 - **9.16.1: Bichitro Biggan in two languages.** The freelance position calls Bichitro Biggan "a Bengali and English dual-language science communication platform", as the new copy of the PDF does; the bundled PDF is that copy, with Dr Hossain's contact line replaced as before. `rs_cv_2026_v3()` changes the line in the saved CV once.
+- **9.16.2: The line under the bio ends at "ready to relocate".** The sentence about visa sponsorship goes from the page and from the bundled PDF, the new copy of the 2026 CV with Dr Hossain's contact line replaced as before. `rs_cv_2026_v4()` shortens the saved line once.
 
 ## What's new in 9.15
 
