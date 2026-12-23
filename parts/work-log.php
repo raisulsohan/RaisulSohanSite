@@ -113,7 +113,8 @@ foreach ( $rs_wl_kinds as $rs_wl_k => $rs_wl_kl ) {
 /*
  * The calendar: the recent stretch a day to a cell, every month from this one
  * back to the oldest piece before three empty months in a row; work older
- * than that a year to a row, a month to a cell.
+ * than that a year to a row, a month to a cell. The recent months stand under
+ * their year.
  */
 $rs_wl_days_on = array();
 foreach ( $rs_wl_items as $rs_wl_it ) {
@@ -291,6 +292,9 @@ $rs_wl_t_title = $rs_wl_title . ' · ' . get_bloginfo( 'name' );
 	.cal-head b { font-size: 17px; }
 	.cal-head span { color: var(--mut); font-size: 14px; }
 	.cal-head span i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--acc); margin-right: 6px; }
+	/* the year over its months; the next year down stands off from the one above */
+	.cal-y { font-size: 14px; font-weight: 600; line-height: 20px; }
+	.cal-row + .cal-y { margin-top: 18px; }
 	.cal-row { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
 	.cal-row > a, .cal-row > span { width: 92px; flex-shrink: 0; font-size: 14px; color: var(--fg2); text-decoration: none; }
 	.cal-days { flex: 1; display: grid; grid-template-columns: repeat(31, minmax(0, 1fr)); gap: 4px; }
@@ -588,7 +592,12 @@ $rs_wl_t_title = $rs_wl_title . ' · ' . get_bloginfo( 'name' );
 				?></b>
 				<span><i aria-hidden="true"></i><?php echo esc_html( $rs_wl_t( 'যেদিন নতুন কাজ এসেছে', 'A day new work went up' ) ); ?></span>
 			</div>
+			<?php $rs_wl_y = ''; ?>
 			<?php foreach ( $rs_wl_strip as $rs_wl_ym ) : ?>
+				<?php if ( substr( $rs_wl_ym, 0, 4 ) !== $rs_wl_y ) : ?>
+					<?php $rs_wl_y = substr( $rs_wl_ym, 0, 4 ); ?>
+					<div class="cal-y"><?php echo esc_html( rs_bn_digits( $rs_wl_y ) ); ?></div>
+				<?php endif; ?>
 				<div class="cal-row">
 					<?php
 					$rs_wl_has = isset( $rs_wl_tree[ $rs_wl_ym ] );

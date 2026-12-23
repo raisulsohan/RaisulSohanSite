@@ -2,13 +2,19 @@
 
 [![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg?logo=wordpress&logoColor=white)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg?logo=php&logoColor=white)](https://php.net)
-[![Version](https://img.shields.io/badge/Version-9.16.2-0080ff.svg)](style.css)
+[![Version](https://img.shields.io/badge/Version-9.17.0-0080ff.svg)](style.css)
 [![Zero-Plugin Architecture](https://img.shields.io/badge/Plugins-0%20(Built--in)-success.svg)](#how-it-works)
 [![Responsive](https://img.shields.io/badge/Responsive-Mobile%20%26%20Desktop-brightgreen.svg)](#how-it-works)
 
 A beautifully crafted, bespoke WordPress theme designed and built by Raisul Sohan exclusively for his personal writings, with creativity and a focus on an immersive reading experience. It features lightning-fast AJAX navigation, a distraction-free reading modal, native SEO, and a completely plugin-less architecture.
 
 ---
+
+## What's new in 9.17
+
+**The Work Log's calendar names its years.**
+
+- **9.17.0: The recent months stand under their year.** The day-by-day rows gave only the month, so December 2026 looked as if it belonged to no year, next to the older rows that start with 2024, 2023 and so on. Each year now stands over its own months, in Bengali digits on the Bengali edition, and from January the new year gets its own heading above the last one.
 
 ## What's new in 9.16
 
