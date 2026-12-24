@@ -1,6 +1,6 @@
 <?php
 /**
- * Dashboard › Work Log: the list of every piece on /work/, where a piece is
+ * Dashboard › Work Log: the list of every piece on the home page, where a piece is
  * hidden, shown, edited or deleted, and where a new one is added by uploading
  * its folder as a ZIP (or a single HTML file).
  *

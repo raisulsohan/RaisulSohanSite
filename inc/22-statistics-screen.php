@@ -332,15 +332,17 @@ function rs_stats_page_name( $lang, $path ) {
 			$bare  = untrailingslashit( $path );
 			$fixed = array(
 				''                    => __( 'Home page', 'raisul-sohan' ),
+				'/writing'            => __( 'Writing', 'raisul-sohan' ),
+				'/work'               => __( 'Work Log (now the home page)', 'raisul-sohan' ),
 				'/showreel'           => 'Showreel 2026',
 				'/map-animation-demo' => __( 'Map animation demos', 'raisul-sohan' ),
 				'/3dinformation'      => __( '3D asset map', 'raisul-sohan' ),
 			);
 			$title = isset( $fixed[ $bare ] ) ? $fixed[ $bare ] : '';
 
-			if ( '' === $title && preg_match( '#^/page/(\d+)$#', $bare, $match ) ) {
+			if ( '' === $title && preg_match( '#^(?:/writing)?/page/(\d+)$#', $bare, $match ) ) {
 				/* translators: %s: page number of the story list. */
-				$title = sprintf( __( 'Home page, page %s', 'raisul-sohan' ), $match[1] );
+				$title = sprintf( __( 'Writing, page %s', 'raisul-sohan' ), $match[1] );
 			}
 
 			if ( '' === $title && preg_match( '#^/portfolio/([^/]+)(/documentation(/.*)?)?$#', $bare, $match ) && function_exists( 'rs_get_portfolio_projects' ) ) {

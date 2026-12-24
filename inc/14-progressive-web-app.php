@@ -74,7 +74,12 @@ function rs_serve_manifest() {
 		'name'             => get_bloginfo( 'name' ),
 		'short_name'       => get_bloginfo( 'name' ),
 		'description'      => get_bloginfo( 'description' ),
-		'start_url'        => home_url( '/' ),
+		/* The installed app is for reading, so it opens on the writing. The id
+		   and the scope stay what they were: copies already installed go on
+		   being the same app, and every page is still inside it. */
+		'id'               => home_url( '/' ),
+		'start_url'        => rs_writing_url(),
+		'scope'            => home_url( '/' ),
 		'display'          => 'standalone',
 		/* The showreel's black: the splash an installed app opens on. */
 		'background_color' => '#000000',

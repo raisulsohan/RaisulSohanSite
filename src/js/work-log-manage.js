@@ -1,8 +1,8 @@
 /**
  * The Work Log's controls on the page itself (inc/25-work-log-manage.php), for
  * someone signed in who may manage it: Hide or Show, Edit and Delete under
- * each card, in the pop-up player and in the editor view, and a bar to add a
- * piece or narrow the list.
+ * each card and in the pop-up player, and a bar to add a piece or narrow the
+ * list.
  *
  * The page's own script hands over its pieces and its player in
  * window.rsWorkLog. Hiding, showing and deleting change the page in place, so
@@ -158,26 +158,22 @@
 		$( '[data-close]', delDlg ).focus();
 	}
 
-	/** Take a deleted piece off the page, with its week and month if they are left empty. */
+	/** Take a deleted piece off the page, with its month if that is left empty. */
 	function take( w ) {
 		places( w.id ).forEach( ( el ) => {
-			const around = [ el.closest( '.tl-week' ), el.closest( '.tl-month' ) ];
+			const month = el.closest( '.month' );
 			const mates = $$( '#list .cell[data-date="' + w.date + '"]' ).filter( ( x ) => x !== el );
 			el.remove();
-			if ( mates.length ) {
-				mates[ 0 ].id = 'd-' + w.date;
-			} else {
+			if ( ! mates.length ) {
 				const dot = $( '.cal a[data-d="' + w.date + '"]' );
 				if ( dot ) {
 					dot.classList.remove( 'on' );
 					[ 'href', 'title', 'aria-label' ].forEach( ( a ) => dot.removeAttribute( a ) );
 				}
 			}
-			around.forEach( ( box ) => {
-				if ( box && ! $( '.cell', box ) ) {
-					box.remove();
-				}
-			} );
+			if ( month && ! $( '.cell', month ) ) {
+				month.remove();
+			}
 		} );
 		W.remove( w );
 		counts();
@@ -387,7 +383,7 @@
 		}
 	} );
 
-	/* ── the player and the editor view carry the row of the piece they show ── */
+	/* ── the player carries the row of the piece it shows ── */
 	function slot( host, w ) {
 		$$( '.adm-row', host ).forEach( ( el ) => el.remove() );
 		if ( w ) {
@@ -395,10 +391,6 @@
 		}
 	}
 	W.onLoad = ( w ) => slot( $( '#modal .m-top' ), w );
-	W.onSelect = ( w ) => slot( $( '.insp' ), w );
-	if ( W.selected() ) {
-		W.onSelect( W.selected() );
-	}
 	if ( W.playing() ) {
 		W.onLoad( W.playing() );
 		W.fit();

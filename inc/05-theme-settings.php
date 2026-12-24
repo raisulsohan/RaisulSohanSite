@@ -578,10 +578,10 @@ function rs_settings_fields() {
 			__( 'Separate several with commas and they take turns. A single one stays put.', 'raisul-sohan' ),
 		),
 		'rs_home_per_page'    => array(
-			__( 'Posts per page, front page', 'raisul-sohan' ),
+			__( 'Posts per page, writing list', 'raisul-sohan' ),
 			'number',
 			'rs_sanitize_per_page',
-			__( 'How many rows the front page shows before the page links.', 'raisul-sohan' ),
+			__( 'How many rows /writing/ shows before the page links.', 'raisul-sohan' ),
 		),
 		'rs_archive_per_page' => array(
 			__( 'Posts per page, archives', 'raisul-sohan' ),

@@ -2,7 +2,7 @@
 
 | Task | Where | Notes |
 |---|---|---|
-| Install on a site | [../../README.md#installation](../../README.md#installation) | Upload the theme folder once; permalinks set to *Post name*; the homepage shows the latest posts. From then on the theme updates itself from this repository |
+| Install on a site | [../../README.md#installation](../../README.md#installation) | Upload the theme folder once; permalinks set to *Post name*; the homepage set to the latest posts (the theme shows the Work Log there and the posts at `/writing/`). From then on the theme updates itself from this repository |
 | Local setup | [../../README.md#building-the-assets](../../README.md#building-the-assets) | `npm install` for the build only; the theme runs as it is on any WordPress with PHP 8.0+ |
 | Build | `scripts/build.js` | `npm run build` after every change under `src/`; commit `assets/*.min.*` with the sources |
 | Checks before a PR | `.github/workflows/ci.yml` | `npm run check` (stale build), `php -l` on every file, and the version in `functions.php`, `style.css` and `package.json` in step; CI runs all three on every push to `main` and every pull request |

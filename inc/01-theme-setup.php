@@ -74,7 +74,7 @@ add_action( 'after_setup_theme', 'rs_setup' );
  * or a category would paginate at the WordPress default while the front
  * page paginated at its own setting.
  *
- * The front page gets its own number because it is the one people arrive
+ * The list at /writing/ gets its own number because it is the one people arrive
  * on and scroll; an archive is somewhere they have already narrowed down
  * to and a shorter page reads better there.
  *
@@ -294,7 +294,7 @@ function rs_portfolio_tail( $here ) {
  */
 function rs_lang_switcher_data() {
 	/* A story's own page switches to the same story in the other language,
-	   when it has one, rather than to the other edition's front page. The
+	   when it has one, rather than to the other edition's writing. The
 	   header is sticky, so this is the link a reader deep in the piece can
 	   still reach. */
 	if ( is_singular( 'post' ) && function_exists( 'rs_post_twin' ) ) {
@@ -303,7 +303,7 @@ function rs_lang_switcher_data() {
 		if ( $twin && ! empty( $twin['url'] ) ) {
 			return array(
 				'url'   => esc_url( $twin['url'] ),
-				'label' => rs_is_en() ? 'BN' : 'EN',
+				'label' => rs_is_en() ? 'বাংলা' : 'English',
 				'title' => rs_is_en() ? 'এই লেখাটি বাংলায় পড়ুন' : 'Read this story in English',
 			);
 		}
@@ -323,20 +323,20 @@ function rs_lang_switcher_data() {
 
 	if ( rs_is_en() ) {
 		$main_id = function_exists( 'get_main_site_id' ) ? get_main_site_id() : 1;
-		$path    = $is_portfolio ? $portfolio : '/';
+		$path    = $is_portfolio ? $portfolio : '/' . RS_WRITING_SLUG . '/';
 		$url     = is_multisite() ? get_home_url( $main_id, $path ) : home_url( $path );
-		$label   = 'BN';
+		$label   = 'বাংলা';
 		$title   = 'বাংলায় পড়ুন';
 	} else {
-		$path = $is_portfolio ? '/en' . $portfolio : '/en/';
+		$path = '/en' . ( $is_portfolio ? $portfolio : '/' . RS_WRITING_SLUG . '/' );
 		$url  = home_url( $path );
 		if ( is_multisite() ) {
 			$sites = get_sites( array( 'path' => '/en/', 'number' => 1 ) );
 			if ( ! empty( $sites ) ) {
-				$url = get_home_url( $sites[0]->blog_id, $is_portfolio ? $portfolio : '/' );
+				$url = get_home_url( $sites[0]->blog_id, $is_portfolio ? $portfolio : '/' . RS_WRITING_SLUG . '/' );
 			}
 		}
-		$label = 'EN';
+		$label = 'English';
 		$title = 'Read in English';
 	}
 

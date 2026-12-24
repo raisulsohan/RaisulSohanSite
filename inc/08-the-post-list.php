@@ -16,6 +16,100 @@ if ( ! defined( 'ABSPATH' ) ) {
  * 8. The post list
  * ====================================================================== */
 
+/** The address of the list, relative to each edition's root. The home page itself is the Work Log (inc/23-work-log.php). */
+define( 'RS_WRITING_SLUG', 'writing' );
+
+/*
+ * /writing/ and /writing/page/2/ run the query the front page ran, so
+ * WordPress calls them its home (is_home()) and everything that belongs to
+ * the list — the featured story, the shelf, the pages — works there as it did
+ * at /. rs_writing in the query is what tells the two addresses apart.
+ */
+function rs_writing_rewrites() {
+	add_rewrite_rule( '^' . RS_WRITING_SLUG . '/page/([0-9]+)/?$', 'index.php?rs_writing=1&paged=$matches[1]', 'top' );
+	add_rewrite_rule( '^' . RS_WRITING_SLUG . '/?$', 'index.php?rs_writing=1', 'top' );
+}
+add_action( 'init', 'rs_writing_rewrites' );
+
+/**
+ * @param string[] $vars Public query vars.
+ * @return string[]
+ */
+function rs_writing_query_vars( $vars ) {
+	$vars[] = 'rs_writing';
+	return $vars;
+}
+add_filter( 'query_vars', 'rs_writing_query_vars' );
+
+/**
+ * The address of the list of writing.
+ *
+ * @param int|null $blog_id Site id, or null for the current edition.
+ * @param int      $page    A page of the list.
+ * @return string
+ */
+function rs_writing_url( $blog_id = null, $page = 1 ) {
+	return get_home_url( $blog_id, '/' . RS_WRITING_SLUG . '/' . ( $page > 1 ? 'page/' . (int) $page . '/' : '' ) );
+}
+
+/**
+ * The menu row of subjects starts with a link to the front address, from when
+ * the list stood there. It leads to the list where that is now, under a name
+ * that says so, without anybody having to edit the menu.
+ *
+ * @param WP_Post[] $items The menu's items.
+ * @param stdClass  $args  wp_nav_menu()'s arguments.
+ * @return WP_Post[]
+ */
+function rs_writing_menu_home( $items, $args ) {
+	if ( empty( $args->theme_location ) || 'rs_primary' !== $args->theme_location ) {
+		return $items;
+	}
+
+	foreach ( $items as $item ) {
+		if ( untrailingslashit( home_url( '/' ) ) !== untrailingslashit( $item->url ) ) {
+			continue;
+		}
+
+		$item->url     = rs_writing_url();
+		$item->title   = rs_is_en() ? 'All writing' : 'সব লেখা';
+		$item->current = is_home();
+		$item->classes = array_diff( (array) $item->classes, array( 'current-menu-item', 'current_page_item' ) );
+
+		if ( $item->current ) {
+			$item->classes[] = 'current-menu-item';
+		}
+	}
+
+	return $items;
+}
+add_filter( 'wp_nav_menu_objects', 'rs_writing_menu_home', 10, 2 );
+
+/**
+ * The list in the sitemap: the main edition's among the standalone pages, and
+ * the English edition's in place of its front address, which leads elsewhere.
+ *
+ * @param string[] $urls Addresses of the standalone pages.
+ * @return string[]
+ */
+function rs_writing_sitemap_url( $urls ) {
+	$urls[] = rs_writing_url( is_multisite() ? get_main_site_id() : null );
+	return $urls;
+}
+add_filter( 'rs_standalone_sitemap_urls', 'rs_writing_sitemap_url' );
+
+/**
+ * @param array $entry The front page's entry in the sitemap of pages.
+ * @return array
+ */
+function rs_writing_sitemap_front( $entry ) {
+	if ( is_multisite() && ! is_main_site() ) {
+		$entry['loc'] = rs_writing_url();
+	}
+	return $entry;
+}
+add_filter( 'wp_sitemaps_posts_show_on_front_entry', 'rs_writing_sitemap_front' );
+
 /**
  * URL of a page of the list currently being rendered.
  *

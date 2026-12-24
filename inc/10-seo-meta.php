@@ -267,7 +267,7 @@ function rs_seo_context() {
 			/* Cut like every other description here: search engines show about
 			   160 characters, and a long tagline pushed the tail past that. */
 			'description' => rs_shorten( $site_name . ' - ' . $tagline . $tail, 160 ),
-			'url'         => $paged > 1 ? rs_page_url( $paged ) : home_url( '/' ),
+			'url'         => $paged > 1 ? rs_page_url( $paged ) : rs_writing_url(),
 			'type'        => 'website',
 		);
 	}
@@ -365,7 +365,7 @@ function rs_breadcrumb_schema() {
 			'@type'    => 'ListItem',
 			'position' => 1,
 			'name'     => get_bloginfo( 'name' ),
-			'item'     => home_url( '/' ),
+			'item'     => rs_writing_url(),
 		),
 	);
 
@@ -487,10 +487,11 @@ function rs_schema() {
 		}
 	} elseif ( is_home() || is_front_page() ) {
 		$data = array(
-			'@type'       => 'WebSite',
+			/* The site as a whole is described on the home page (parts/work-log.php). */
+			'@type'       => 'Blog',
 			'name'        => get_bloginfo( 'name' ),
 			'description' => get_bloginfo( 'description' ),
-			'url'         => home_url( '/' ),
+			'url'         => rs_writing_url(),
 			'inLanguage'  => get_bloginfo( 'language' ),
 			/*
 			 * The site's own search, described so a machine can use it.

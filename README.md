@@ -2,13 +2,25 @@
 
 [![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg?logo=wordpress&logoColor=white)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg?logo=php&logoColor=white)](https://php.net)
-[![Version](https://img.shields.io/badge/Version-9.17.0-0080ff.svg)](style.css)
+[![Version](https://img.shields.io/badge/Version-10.0.0-0080ff.svg)](style.css)
 [![Zero-Plugin Architecture](https://img.shields.io/badge/Plugins-0%20(Built--in)-success.svg)](#how-it-works)
 [![Responsive](https://img.shields.io/badge/Responsive-Mobile%20%26%20Desktop-brightgreen.svg)](#how-it-works)
 
 A beautifully crafted, bespoke WordPress theme designed and built by Raisul Sohan exclusively for his personal writings, with creativity and a focus on an immersive reading experience. It features lightning-fast AJAX navigation, a distraction-free reading modal, native SEO, and a completely plugin-less architecture.
 
 ---
+
+## What's new in 10.0
+
+**The work is the front page.**
+
+- **10.0.0: The Work Log is the home page, and everything else has its own address.** `raisulsohan.com/` opens on the work: who made it on the left (portrait, *Hire me*, *Get a free demo*, *Showreel*, the kinds as filters, the links to the writing, the tools and the CV), and on the right the calendar of the days work went up with every piece under it, newest first, a month at a time. There is one home for both editions, in English only, in a column of at most 1120 px, light or dark like the rest of the site.
+  - **The list.** The newest piece is wide, the others stand in two even columns; 31 show, and a button brings the rest. A day in the calendar leads to its pieces, and choosing a kind fades the days without one. The Editor view and the List / Editor switch are gone. The pop-up player, the silent preview, addresses with a piece (`/#hormuz`, `/#map-showreel/3`) and the controls for whoever manages the log work as before.
+  - **"Hire me" and "Get a free demo", two buttons in four places.** Always in sight on the left (on a phone, in a bar at the foot of the screen); in a card between the pieces, after seven and then every twelve, with a line that follows the chosen kind (*Need a map like these?*); under a playing piece (*Want one like this?*); and at the end. Each opens a window with WhatsApp and Email and a message already begun, naming the piece that is playing. The number is the CV's WhatsApp link, the address the theme's email (`rs_hire_contacts()`).
+  - **The writing is at `/writing/`** (and `/en/writing/`): the same list, with the featured story, the shelf, *You were reading* and its pages at `/writing/page/2/`. Every story keeps its address.
+  - **Old addresses lead to the new ones** (301): `/work/`, `/en/work/` and `/en/` to `/`, with a piece's `#id` and any `?query` kept; `/page/2/` to `/writing/page/2/` on each edition.
+  - **One header on every page.** The name, then *Work*, *Writing*, *Tools*, *CV*, then search, light/dark, the email and the other language by its own name. The row of subjects shows only with the writing, and its first link leads to the list. About, Facebook and LinkedIn moved to the footer.
+  - **For search engines.** The home page has its own title, description, share picture and `WebSite` / `Person` data; the list of writing is a `Blog` at `/writing/`, paired across the editions, in both sitemaps and first in every story's breadcrumb. The installed app opens on the writing and stays the same app.
 
 ## What's new in 9.17
 
@@ -594,7 +606,7 @@ A beautifully crafted, bespoke WordPress theme designed and built by Raisul Soha
 - Comments, pingbacks and the empty comments feed are closed for good; the service worker never caches the dashboard, the login screen or previews.
 
 ### 🌐 Speaks to search engines in two languages
-- `hreflang` pairs the Bengali site and `/en/` on the front page, categories, pages and every story that exists in both languages, with `x-default` on the Bengali original.
+- `hreflang` pairs the Bengali site and `/en/` on the list of writing, categories, pages and every story that exists in both languages, with `x-default` on the Bengali original.
 - **Portfolio and Privacy are real pages** on both sites (created on first load), so they carry a canonical tag, share tags and a description like everything else.
 - **Wide share cards.** A new 1200×630 `rs-share` image size feeds Open Graph and X's `summary_large_image`; smaller pictures fall back to the compact card.
 
@@ -635,7 +647,7 @@ You can customize the theme via **Appearance -> Theme Settings**:
 
 | Setting | Function |
 |---|---|
-| Posts per page, front page | Number of posts to display on the homepage (1-100) |
+| Posts per page, writing list | Number of posts on a page of the list at `/writing/` (1-100) |
 | Posts per page, archives | Number of posts to display in categories, tags, and search results (1-100) |
 | Heading text | The typewriter heading effect. Enter multiple phrases separated by commas to rotate them, or a single phrase to keep it static. |
 | Heading image | Replaces the heading text with a banner image. It automatically crops to a 1600x300 ratio. You can drag to adjust the focal point on the settings page. |
@@ -665,8 +677,8 @@ The site title (centered in the header) is pulled from **Settings -> General**, 
 - **Dynamic Color Themes:** Readers can choose the site's accent color. A sophisticated algorithm calculates the entire color palette based on this single choice, adjusting contrasts to guarantee a WCAG compliant 4.5:1 ratio. **No matter what color is picked, the text remains highly readable.**
 - **Read History:** Posts the reader has already opened appear faded in the list. This relies purely on local browser storage (the most recent 200 posts, oldest dropped first) and tracks no personal data.
 - **Smart Recommendations:** At the bottom of each post, three random posts from the same category are displayed, keeping content discovery fresh rather than just showing chronological next/previous posts.
-- **"Read Later" Shelf (পরে পড়ব):** A bookmark button on every list row and in every post's share bar. Saved stories appear in their own list at the top of the front page, newest first, each with a button to take it back off. Stored entirely in the reader's own browser (up to 50), so it needs no server, no account, and works on a fully cached page. This is the deliberate counterpart to the two automatic lists: "already read" and "resume reading" both watch what the reader does, while this one records what they intend to do.
-- **"Resume Reading" System:** If a reader leaves halfway through a post, a smart notification will appear at the top of the homepage (or via a toast if they close the modal) offering to resume exactly where they left off. 
+- **"Read Later" Shelf (পরে পড়ব):** A bookmark button on every list row and in every post's share bar. Saved stories appear in their own list at the top of `/writing/`, newest first, each with a button to take it back off. Stored entirely in the reader's own browser (up to 50), so it needs no server, no account, and works on a fully cached page. This is the deliberate counterpart to the two automatic lists: "already read" and "resume reading" both watch what the reader does, while this one records what they intend to do.
+- **"Resume Reading" System:** If a reader leaves halfway through a post, a smart notification will appear at the top of `/writing/` (or via a toast if they close the modal) offering to resume exactly where they left off. 
 - **Progress Bar & Time Left:** A reading progress bar tracks the scroll depth, and a dynamic "Time Left to Read" indicator actively updates as the reader scrolls.
 - **Smart Copy Attribution:** Copying text from an article automatically appends the author's name and a link back to the post, provided the copied snippet is over 60 characters.
 - **Reading Time & Summaries:** Automatically calculated on the first load and cached in post meta to avoid heavy server processing on archive pages.

@@ -1,22 +1,23 @@
 <?php
 /**
- * The work log at /work/ (and /en/work/): every piece of work by the day it
- * went up, newest first.
+ * The Work Log, which is the site's home page: every piece of work by the day
+ * it went up, newest first.
+ *
+ * There is one home for both editions, at / on the main site and in English
+ * only. /work/, /en/work/ and /en/, where the log and the English edition's
+ * front page used to be, lead there; a piece's own address (#id) goes along,
+ * because a browser carries it over a redirect. The writing that used to stand
+ * at / is at /writing/ on each edition (inc/08-the-post-list.php).
  *
  * A page of its own, outside the site's header and stylesheet, like the map
- * animation demos and the showreel: a calendar strip of the days work went
- * up, a vertical timeline (list view) and an editor-style timeline with one
- * track per kind of work (editor view), both playing each piece in one
- * pop-up player. Every piece is an HTML page in the theme (or the showreel
- * page), so the player is an iframe. The page itself is
+ * animation demos and the showreel: a calendar of the days work went up and
+ * under it the list of the pieces, each playing in one pop-up player. Every piece is an HTML page in the theme (or
+ * the showreel page), so the player is an iframe. The page itself is
  * parts/work-log.php.
  *
  * The theme's own pieces are listed in rs_work_log_builtin(), below; the
  * rest are added from Dashboard › Work Log. Either way a piece appears in
- * both views, in the calendar and in the player's order.
- *
- * No WordPress page is needed: the rule below answers the address on both
- * editions, and rs_flush_rewrite_on_update() adds it on the version bump.
+ * the calendar, the list and the player's order.
  *
  * @package raisul-sohan
  */
@@ -25,8 +26,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-/** The address, relative to each edition's root. */
+/** The log's address before it was the home page, relative to each edition's root. */
 define( 'RS_WORK_LOG_SLUG', 'work' );
+
+/** How many pieces the home page lists before its "Show more" button: one wide, then even rows of two. */
+define( 'RS_WORK_HOME_FIRST', 31 );
 
 function rs_work_log_rewrites() {
 	add_rewrite_rule( '^' . RS_WORK_LOG_SLUG . '/?$', 'index.php?rs_work_log=1', 'top' );
@@ -44,27 +48,46 @@ function rs_work_log_query_vars( $vars ) {
 add_filter( 'query_vars', 'rs_work_log_query_vars' );
 
 /**
- * The page's address on the current edition, or on another site of the
- * network when a blog id is given.
+ * The log's address: the home page of the main site, for both editions.
  *
- * @param int|null $blog_id Site id, or null for the current site.
  * @return string
  */
-function rs_work_log_url( $blog_id = null ) {
-	return null === $blog_id
-		? home_url( '/' . RS_WORK_LOG_SLUG . '/' )
-		: get_home_url( $blog_id, '/' . RS_WORK_LOG_SLUG . '/' );
+function rs_work_log_url() {
+	return get_home_url( is_multisite() ? get_main_site_id() : null, '/' );
 }
 
-/** Serve the page and stop; nothing else in the theme runs for it. */
+/**
+ * Serve the home page and stop; nothing else in the theme runs for it.
+ *
+ * On either edition's front address, and on the log's old one. An older page
+ * of the writing (/page/2/) leads to the same page under /writing/.
+ */
 function rs_work_log_render() {
-	if ( ! get_query_var( 'rs_work_log' ) ) {
+	$old = (bool) get_query_var( 'rs_work_log' );
+
+	if ( ! $old && ( ! is_home() || get_query_var( 'rs_writing' ) ) ) {
 		return;
 	}
 
-	/* With every piece hidden there is no log to show: WordPress answers 404. */
-	if ( ! rs_work_log_page_items() ) {
+	/* Two things the front address answers besides the page: a story picked at
+	   random and the list on its own (inc/07-share-links.php, inc/08-the-post-list.php). */
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read only, and public.
+	if ( isset( $_GET['rs_random'] ) || isset( $_GET['rs_ajax'] ) ) {
 		return;
+	}
+
+	if ( ! $old && is_paged() ) {
+		rs_moved_to( rs_writing_url( null, (int) get_query_var( 'paged' ) ) );
+	}
+
+	if ( $old || ( is_multisite() && ! is_main_site() ) ) {
+		rs_moved_to( rs_work_log_url() );
+	}
+
+	/* With every piece hidden there is no log to show, so the writing stands in. */
+	if ( ! rs_work_log_page_items() ) {
+		wp_safe_redirect( rs_writing_url() );
+		exit;
 	}
 
 	/* Someone who manages the log gets its controls: never from a cache, never into one. */
@@ -80,20 +103,68 @@ function rs_work_log_render() {
 add_action( 'template_redirect', 'rs_work_log_render', 1 );
 
 /**
- * The main edition's address in the sitemap, beside the other standalone
- * pages.
+ * Send a visitor on from an address that has moved for good, with whatever
+ * the address asked for (?visitor=1, a campaign's tags) still on it.
  *
- * @param string[] $urls Addresses of the standalone pages.
- * @return string[]
+ * A day is as long as a browser may remember it: one that kept a permanent
+ * redirect for ever would go on following it if the pages ever moved again.
+ *
+ * @param string $url Where the page is now.
  */
-function rs_work_log_sitemap_url( $urls ) {
-	$urls[] = rs_work_log_url( is_multisite() ? get_main_site_id() : null );
-	return $urls;
+function rs_moved_to( $url ) {
+	// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- wp_safe_redirect() cleans the address.
+	$asked = isset( $_SERVER['REQUEST_URI'] ) ? (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_QUERY ) : '';
+
+	header( 'Cache-Control: public, max-age=86400' );
+	wp_safe_redirect( $url . ( '' !== $asked ? '?' . $asked : '' ), 301 );
+	exit;
 }
-add_filter( 'rs_standalone_sitemap_urls', 'rs_work_log_sitemap_url' );
 
 /**
- * The kinds of work, top track first in the editor view.
+ * The English edition's site id, or 0 where there is no such edition.
+ *
+ * @return int
+ */
+function rs_en_site_id() {
+	$pair = rs_edition_pair();
+
+	if ( ! $pair ) {
+		return 0;
+	}
+
+	return 'en' === $pair['lang'] ? $pair['other'] : $pair['here'];
+}
+
+/**
+ * An address on the English edition, which is where the home page's links go.
+ *
+ * @param string $path From that edition's root.
+ * @return string
+ */
+function rs_home_en_url( $path ) {
+	$en = rs_en_site_id();
+	return $en ? get_home_url( $en, $path ) : home_url( $path );
+}
+
+/**
+ * The ways to reach me behind "Hire me" and "Get a free demo" on the home
+ * page: the WhatsApp link of the CV, which is edited there, and the email of
+ * the theme's settings. Either may be empty.
+ *
+ * @return array{wa: string, mail: string}
+ */
+function rs_hire_contacts() {
+	$cv = rs_cv_data();
+	$wa = empty( $cv['whatsapp'] ) ? '' : (string) $cv['whatsapp'];
+
+	return array(
+		'wa'   => 0 === strpos( $wa, 'https://wa.me/' ) ? strtok( $wa, '?' ) : '',
+		'mail' => (string) rs_option( 'rs_email' ),
+	);
+}
+
+/**
+ * The kinds of work, in the order of the filters.
  *
  * A piece has one kind, what it is; whether it was made for a client is a mark
  * of its own ('client'), and the Client work filter lists every piece with it.
@@ -134,7 +205,7 @@ function rs_work_log_name( $it, $en ) {
  * and join these in rs_work_log_all().
  *
  * Keys:
- * - id       Short, unique; it is the address of the piece (/work/#id).
+ * - id       Short, unique; it is the address of the piece (/#id).
  * - date     Y-m-d.
  * - kind     A key of rs_work_log_kinds().
  * - title    Its name; title_bn, if set, is its name on the Bengali edition.
@@ -399,7 +470,7 @@ function rs_work_log_store() {
 }
 
 /**
- * Save the store, and empty the page cache so /work/ shows the change.
+ * Save the store, and empty the page cache so the home page shows the change.
  *
  * @param array $store As rs_work_log_store() returns it.
  */

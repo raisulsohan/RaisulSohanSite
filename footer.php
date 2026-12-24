@@ -25,9 +25,15 @@ $rs_about = rs_about();
 <footer class="rs-footer">
 	<div class="rs-wrap">
 		<span><?php echo esc_html( rs_footer_text() ); ?></span>
+		<button class="rs-footer__link" type="button" data-rs-open="about"><?php echo esc_html( $rs_about['title'] ); ?></button>
 		<a class="rs-footer__link" href="<?php echo esc_url( rs_showreel_url() ); ?>"><?php echo esc_html( rs_is_en() ? 'Showreel' : 'শোরিল' ); ?></a>
 		<a class="rs-footer__link" href="<?php echo esc_url( home_url( '/timeline/' ) ); ?>"><?php echo esc_html( rs_is_en() ? 'Story timeline' : 'লেখার টাইমলাইন' ); ?></a>
 		<a class="rs-footer__link" href="<?php echo esc_url( rs_3d_info_link() ); ?>"><?php echo esc_html( rs_is_en() ? '3D asset map' : '3D অ্যাসেট ম্যাপ' ); ?></a>
+		<?php foreach ( array( 'rs_facebook' => rs_is_en() ? 'Facebook' : 'ফেসবুক', 'rs_linkedin' => rs_is_en() ? 'LinkedIn' : 'লিঙ্কডইন' ) as $rs_key => $rs_name ) : ?>
+			<?php if ( rs_option( $rs_key ) ) : ?>
+				<a class="rs-footer__link" href="<?php echo esc_url( rs_option( $rs_key ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $rs_name ); ?></a>
+			<?php endif; ?>
+		<?php endforeach; ?>
 		<a class="rs-footer__link" href="<?php echo esc_url( home_url( '/privacy/' ) ); ?>"><?php echo esc_html( rs_is_en() ? 'Privacy' : 'গোপনীয়তা' ); ?></a>
 	</div>
 </footer>

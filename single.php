@@ -28,7 +28,7 @@ get_header();
 		the_post();
 		?>
 
-		<a class="rs-back" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+		<a class="rs-back" href="<?php echo esc_url( rs_writing_url() ); ?>">
 			<?php echo wp_kses( rs_icon( 'left', 14 ), rs_svg_tags() ); ?>
 			<?php echo esc_html( rs_is_en() ? 'All writings' : 'সব লেখা' ); ?>
 		</a>

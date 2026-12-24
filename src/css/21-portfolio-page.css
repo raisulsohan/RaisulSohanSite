@@ -1906,7 +1906,7 @@ body.rs-stage {
 }
 
 .rs-stage .rs-header__link[aria-current="page"] {
-	color: #ff4a1c;
+	color: #fff;
 }
 
 /* The floating controls belong to reading: animation, text size and a page

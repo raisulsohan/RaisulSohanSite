@@ -401,7 +401,7 @@ function rs_random_redirect() {
 
 	nocache_headers();
 
-	wp_safe_redirect( $items ? get_permalink( $items[0] ) : home_url( '/' ) );
+	wp_safe_redirect( $items ? get_permalink( $items[0] ) : rs_writing_url() );
 	exit;
 }
 add_action( 'template_redirect', 'rs_random_redirect' );

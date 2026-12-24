@@ -39,8 +39,9 @@
 
 		function commands() {
 			var list = [
-				{ label: t( 'Home', 'প্রথম পাতা' ), keys: 'home index front', run: function () { go( home ); } },
-				{ label: t( 'Portfolio', 'পোর্টফোলিও' ), keys: 'portfolio work projects', run: function () { go( home + 'portfolio/' ); } },
+				{ label: t( 'Work', 'কাজ' ), keys: 'home work log front video animation', run: function () { go( cfg.work || '/' ); } },
+				{ label: t( 'Writing', 'লেখা' ), keys: 'writing stories list index', run: function () { go( home + 'writing/' ); } },
+				{ label: t( 'Tools', 'টুল' ), keys: 'portfolio tools projects', run: function () { go( home + 'portfolio/' ); } },
 				{ label: t( 'Showreel', 'শোরিল' ), keys: 'showreel reel video motion animation watch', run: function () { go( cfg.showreel || home + 'showreel' ); } },
 				{ label: t( '3D asset map', '3D অ্যাসেট ম্যাপ' ), keys: '3d asset map free models characters hdri textures', run: function () { go( cfg.assetMap || home + '3dinformation' ); } },
 				{ label: t( 'Story timeline', 'লেখার টাইমলাইন' ), keys: 'timeline archive all stories', run: function () { go( home + 'timeline/' ); } },

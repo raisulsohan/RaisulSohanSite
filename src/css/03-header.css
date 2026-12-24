@@ -20,57 +20,25 @@
 	}
 }
 
+/* The name, the four places to go, then the small controls. The bar keeps to
+   the width of the site's widest column (the home page's), so the name does
+   not move from page to page. */
 .rs-header__inner {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	position: relative;
-	padding-top: max(12px, env(safe-area-inset-top, 12px));
-	padding-bottom: 0.75rem;
-}
-
-.rs-header__nav {
-	display: flex;
-	align-items: center;
-	gap: 1.25rem;
-}
-
-.rs-header__nav--right {
-	gap: 1rem;
-}
-
-.rs-header__link {
-	padding: 0.4rem 0.2rem;
-	margin: -0.4rem -0.2rem;
+	gap: 0.5rem 1.75rem;
+	max-width: calc(70rem + 2 * var(--rs-gutter, 1.25rem));
+	min-height: 60px;
+	margin-inline: auto;
+	padding: env(safe-area-inset-top, 0) var(--rs-gutter, 1.25rem) 0;
 	font-family: var(--rs-sans);
-	font-size: 0.8125rem;
-	font-weight: 500;
-	line-height: 1rem;
-	color: var(--rs-muted-fg);
-	text-decoration: none;
-	transition: color 0.15s ease;
-}
-
-.rs-header__link:hover,
-.rs-header__link:focus-visible {
-	color: var(--rs-fg);
-}
-
-.rs-header__link.is-active,
-.rs-header__link[aria-current="page"] {
-	color: var(--rs-fg);
-	font-weight: 600;
 }
 
 .rs-header__brand {
-	position: absolute;
-	left: 50%;
-	transform: translateX(-50%);
-	display: inline-flex;
-	align-items: baseline;
 	font-family: var(--rs-display);
-	font-size: 1.0625rem;
+	font-size: 1.25rem;
 	font-weight: 700;
+	line-height: 1.4;
 	letter-spacing: var(--rs-track-tight);
 	color: var(--rs-fg);
 	white-space: nowrap;
@@ -81,11 +49,65 @@
 .rs-header__brand::after {
 	content: "";
 	display: inline-block;
-	width: 0.3em;
-	height: 0.3em;
+	width: 0.24em;
+	height: 0.24em;
 	margin-left: 0.1em;
 	border-radius: 50%;
-	background: var(--rs-brand);
+	background: #ff4a1c;
+}
+
+.rs-header__nav {
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+}
+
+.rs-header__link {
+	position: relative;
+	padding: 0.65rem 0.7rem;
+	font-size: 1rem;
+	font-weight: 500;
+	line-height: 1.4;
+	color: var(--rs-muted-fg);
+	text-decoration: none;
+	white-space: nowrap;
+	transition: color 0.15s ease;
+}
+
+.rs-header__link:hover,
+.rs-header__link:focus-visible,
+.rs-header__link[aria-current="page"] {
+	color: var(--rs-fg);
+}
+
+/* Where you are: a line in the brand's orange under the word. */
+.rs-header__link[aria-current="page"]::after {
+	content: "";
+	position: absolute;
+	right: 0.7rem;
+	bottom: 0.35rem;
+	left: 0.7rem;
+	height: 2px;
+	border-radius: 2px;
+	background: #ff4a1c;
+}
+
+.rs-header__end {
+	display: flex;
+	align-items: center;
+	margin-left: auto;
+}
+
+.rs-header__end .rs-icon {
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	margin: 0;
+}
+
+.rs-header__end .rs-icon svg {
+	width: 18px;
+	height: 18px;
 }
 
 .rs-icon {
@@ -109,67 +131,21 @@
 }
 
 .rs-lang-switcher {
-	position: relative;
 	display: inline-flex;
 	align-items: center;
-	justify-content: center;
-	font-family: var(--rs-sans);
-	font-size: 0.6875rem;
-	font-weight: 600;
-	line-height: 1;
-	/*
-	 * A pixel of optical centring, not a guess.
-	 *
-	 * align-items: center centres the line box, and the line box is not
-	 * where the letters are. Noto Serif Bengali reserves two thirds of its
-	 * em above the baseline and a third below, because Bengali hangs matras
-	 * up there — and EN and BN are capitals with nothing below the baseline
-	 * at all, so that third sits empty and shoves the letters up. Measured
-	 * on the live page: ink centre 4.5px against a box centre of 5.5px.
-	 *
-	 * Taken from the bottom and given to the top, so the pill is the same
-	 * height it always was and only the letters move.
-	 *
-	 * Measured again for 9.0.0, when the letters moved to Inter: at 4x the
-	 * ink of EN and BN spans rows 20 to 51 of a 72 row pill, centre 35.5
-	 * against a box centre of 35.5, so the same pixel still holds.
-	 */
-	padding: calc(0.15rem + 1px) 0.5rem calc(0.15rem - 1px);
-	border: 1px solid var(--rs-border);
-	border-radius: var(--rs-pill);
-	letter-spacing: 0.04em;
-	text-decoration: none;
+	min-height: 44px;
+	padding: 0 0 0 0.6rem;
+	font-size: 1rem;
+	font-weight: 500;
+	line-height: 1.4;
 	color: var(--rs-muted-fg);
-	transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-}
-
-/*
- * A thumb-sized area over a pill that stays small.
- *
- * The pill is about eighteen pixels tall — its line-height, a hair of
- * padding and a border — which is under the twenty-four a touch target
- * wants. The trick used on .rs-icon does not work here: that one grows its
- * padding and takes it back with a negative margin, but this element has a
- * border, and padding would draw the pill itself larger.
- *
- * So the hit area is a box of its own, centred over the pill and invisible.
- * It changes nothing about the layout or the look, and a tap landing a few
- * pixels above or below the border still opens the other language.
- */
-.rs-lang-switcher::before {
-	content: "";
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	transform: translate(-50%, -50%);
-	width: 100%;
-	min-width: 1.5rem;
-	height: 1.5rem;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: color 0.15s ease;
 }
 
 .rs-lang-switcher:hover {
 	color: var(--rs-fg);
-	border-color: var(--rs-fg);
 }
 
 /* Shows the mode you would switch to: moon while light, sun while dark. */
@@ -187,6 +163,54 @@
 
 :root[data-theme="dark"] .rs-theme__moon {
 	display: none;
+}
+
+/* Below this width the four places take a row of their own, spread across it. */
+@media (max-width: 760px) {
+	.rs-header__inner {
+		flex-wrap: wrap;
+		gap: 0;
+		min-height: 0;
+		padding-top: max(4px, env(safe-area-inset-top, 4px));
+	}
+
+	.rs-header__brand {
+		font-size: 1.1875rem;
+	}
+
+	.rs-header__nav {
+		order: 1;
+		flex: 1 0 100%;
+		gap: 0;
+		margin-inline: -0.7rem;
+	}
+
+	.rs-header__link {
+		flex: 1;
+		padding-block: 0.55rem 0.8rem;
+		text-align: center;
+	}
+}
+
+@media (max-width: 400px) {
+	.rs-header__end .rs-icon {
+		width: 38px;
+	}
+}
+
+@media (max-width: 350px) {
+	.rs-header__brand {
+		font-size: 1.0625rem;
+	}
+
+	.rs-header__end .rs-icon {
+		width: 34px;
+	}
+
+	.rs-lang-switcher {
+		padding-left: 0.4rem;
+		font-size: 0.9375rem;
+	}
 }
 
 /* --------------------------------------------------------------------------

@@ -61,19 +61,10 @@
 		padding-bottom: 1rem;
 	}
 
-	.rs-header__brand {
-		font-size: 1rem;
-	}
-
-	.rs-header__nav {
-		gap: 0.55rem;
-	}
-
-	.rs-header__nav--right {
-		gap: 0.875rem;
-	}
-
+	/* From the left edge once it is wider than the window: centred, its first
+	   word would be out of reach. The list's own margins centre it until then. */
 	.rs-navbar__inner {
+		justify-content: flex-start;
 		padding-left: 0.5rem;
 		padding-right: 0.5rem;
 		overflow-x: auto;
@@ -143,5 +134,11 @@
 	.rs-featured__dropcap {
 		font-size: 3rem;
 		line-height: 0.9;
+	}
+}
+
+@media (max-width: 350px) {
+	.rs-hero__title {
+		font-size: 1.5rem;
 	}
 }

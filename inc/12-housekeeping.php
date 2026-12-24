@@ -151,11 +151,11 @@ function rs_hide_users_endpoint( $endpoints ) {
 add_filter( 'rest_endpoints', 'rs_hide_users_endpoint' );
 
 /**
- * The author archive repeats the front page under the account name.
+ * The author archive repeats the list of writing under the account name.
  */
 function rs_redirect_author_archive() {
 	if ( is_author() && ! is_user_logged_in() ) {
-		wp_safe_redirect( home_url( '/' ), 301 );
+		wp_safe_redirect( rs_writing_url(), 301 );
 		exit;
 	}
 }
@@ -165,7 +165,8 @@ add_action( 'template_redirect', 'rs_redirect_author_archive' );
  * Tell search engines where the same page lives in the other language.
  *
  * Posts and categories are paired by slug, which the two sites share;
- * the front page and the portfolio are paired by path. A page with no
+ * the list of writing and the portfolio are paired by path. The home page is
+ * one page for both editions and never gets here. A page with no
  * twin says nothing, which is better than pointing at a 404.
  */
 function rs_hreflang() {
@@ -202,8 +203,8 @@ function rs_hreflang() {
 			$pair[ $other ] = $twin['url'];
 		}
 	} elseif ( is_front_page() || is_home() ) {
-		$pair[ $here ]  = get_home_url( $here, '/' );
-		$pair[ $other ] = get_home_url( $other, '/' );
+		$pair[ $here ]  = rs_writing_url( $here );
+		$pair[ $other ] = rs_writing_url( $other );
 	} elseif ( is_category() ) {
 		$term          = get_queried_object();
 		$pair[ $here ] = get_category_link( $term );

@@ -45,6 +45,7 @@ function rs_assets() {
 		array(
 			'rest'       => esc_url_raw( rest_url( 'rs/v1/' ) ),
 			'home'       => esc_url_raw( home_url( '/' ) ),
+			'work'       => esc_url_raw( rs_work_log_url() ),
 			'total'      => rs_published_count(),
 			'phrases'    => rs_phrases(),
 			'email'      => rs_option( 'rs_email' ),

@@ -1,12 +1,11 @@
 <?php
 /**
  * Keeping the Work Log from the page itself: what someone who may manage it
- * sees on /work/ while signed in.
+ * sees on the home page while signed in.
  *
  * The page then lists every piece, hidden ones too (marked), with Hide or
- * Show, Edit and Delete under each card, in the pop-up player and in the
- * editor view, and a bar to add a piece or narrow the list to the shown or
- * the hidden ones. /work/?visitor=1 shows that same person the page exactly
+ * Show, Edit and Delete under each card and in the pop-up player, and a bar
+ * to add a piece or narrow the list to the shown or the hidden ones. /?visitor=1 shows that same person the page exactly
  * as a visitor gets it. Everything goes through the routes of
  * inc/24-work-log-admin.php, which check the right again.
  *
@@ -57,7 +56,7 @@ function rs_work_log_manage_bar( $all, $hidden ) {
 		return;
 	}
 	?>
-	<div class="wrap adm-bar" id="admBar">
+	<div class="adm-bar" id="admBar">
 		<button type="button" class="adm-btn adm-btn--acc" id="admAdd"><?php echo esc_html( rs_wla_t( '+ কাজ যোগ করুন', '+ Add a piece' ) ); ?></button>
 		<div class="seg adm-seg" role="group" aria-label="<?php echo esc_attr( rs_wla_t( 'কোনগুলো দেখবেন', 'Which pieces to list' ) ); ?>">
 			<button type="button" data-vis="all" aria-pressed="true"><?php echo esc_html( rs_wla_t( 'সব', 'All' ) ); ?> <b data-n="all"><?php echo esc_html( rs_bn_digits( $all ) ); ?></b></button>

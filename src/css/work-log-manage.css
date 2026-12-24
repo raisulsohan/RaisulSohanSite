@@ -2,13 +2,15 @@
    Loaded only for someone signed in who may manage it; the variables are the
    page's own (parts/work-log.php). */
 
-/* The controls are a row taller here, so a day's anchor lands below them. */
-html {
-	scroll-padding-top: 198px;
+:root {
+	--good: #1a7f37;
+	--bad: #c02a20;
 }
 
-.tl-node {
-	top: calc(var(--bar) + 132px);
+:root[data-theme="dark"],
+.dark {
+	--good: #5fe07f;
+	--bad: #ff8f88;
 }
 
 .adm-btn {
@@ -31,7 +33,7 @@ html {
 }
 
 .adm-btn:hover {
-	background: rgba(255, 255, 255, 0.12);
+	background: var(--soft);
 	color: var(--fg);
 }
 
@@ -59,8 +61,8 @@ html {
 }
 
 .adm-btn--bad {
-	border-color: rgba(255, 105, 97, 0.5);
-	color: #ff8f88;
+	border-color: color-mix(in srgb, var(--bad) 45%, transparent);
+	color: var(--bad);
 }
 
 .adm-btn--bad:hover {
@@ -69,22 +71,32 @@ html {
 	color: var(--ink);
 }
 
-/* the bar */
+/* the bar, under the page's own controls */
 .adm-bar {
 	display: flex;
 	align-items: center;
+	flex-wrap: wrap;
 	gap: 10px;
-	padding-block: 0 10px;
-	overflow-x: auto;
-	scrollbar-width: none;
+	margin-top: 18px;
+	padding: 12px;
+	border-radius: 16px;
+	background: var(--tile);
 }
 
 .adm-seg {
 	flex-shrink: 0;
+	background: var(--soft);
 }
 
 .adm-seg button {
+	min-height: 38px;
+	border-radius: 980px;
 	white-space: nowrap;
+}
+
+.adm-seg button[aria-pressed="true"] {
+	background: var(--fg);
+	color: var(--bg);
 }
 
 .adm-seg b {
@@ -94,10 +106,9 @@ html {
 }
 
 .adm-note {
-	margin-left: auto;
+	margin-right: auto;
 	color: var(--mut);
 	font-size: 13px;
-	white-space: nowrap;
 }
 
 /* under a card */
@@ -115,7 +126,7 @@ html {
 
 .cell > .adm-row {
 	gap: 6px;
-	padding-inline: 2px;
+	margin-top: 10px;
 }
 
 /* Under a card only a hidden piece says what it is; the buttons say the rest. */
@@ -131,49 +142,35 @@ html {
 .adm-st {
 	padding: 4px 11px;
 	border-radius: 980px;
-	background: rgba(48, 209, 88, 0.16);
-	color: #5fe07f;
+	background: color-mix(in srgb, var(--good) 16%, transparent);
+	color: var(--good);
 	font-size: 13px;
 	font-weight: 600;
 	white-space: nowrap;
 }
 
 .adm-st.is-off {
-	background: rgba(255, 255, 255, 0.12);
+	background: var(--soft);
 	color: var(--fg2);
 }
 
-.cell.is-off .card {
-	border-style: dashed;
-	border-color: var(--line2);
+.cell.is-off .t-pic {
+	outline: 2px dashed var(--line2);
+	outline-offset: 3px;
 }
 
-.cell.is-off .thumb > img {
+.cell.is-off .t-pic > img {
 	opacity: 0.42;
 	filter: grayscale(0.7);
 }
 
-.cell.is-off .title {
+.cell.is-off .t-name {
 	color: var(--mut);
 }
 
-.eclip.off {
-	border-style: dashed;
-}
-
-.eclip.off img {
-	opacity: 0.4;
-	filter: grayscale(0.7);
-}
-
-/* in the player and the editor view */
+/* in the player */
 .m-top > .adm-row {
 	flex: 1 0 100%;
-}
-
-.insp > .adm-row {
-	padding-top: 12px;
-	border-top: 1px solid var(--line);
 }
 
 /* dialogs */
@@ -183,7 +180,7 @@ html {
 	padding: 0;
 	border: 1px solid var(--line2);
 	border-radius: 20px;
-	background: var(--tile2);
+	background: var(--tile);
 	color: var(--fg);
 	overflow: auto;
 	overscroll-behavior: contain;
@@ -228,7 +225,7 @@ html {
 }
 
 .adm-form .adm-warn {
-	color: #ff8f88;
+	color: var(--bad);
 }
 
 .adm-form label {
@@ -299,7 +296,7 @@ html {
 	position: fixed;
 	left: 50%;
 	bottom: 24px;
-	z-index: 60;
+	z-index: 70;
 	display: flex;
 	align-items: center;
 	gap: 14px;
@@ -309,7 +306,7 @@ html {
 	border: 1px solid var(--line2);
 	border-radius: 14px;
 	background: #2c2c2e;
-	color: var(--fg);
+	color: #f5f5f7;
 	font-size: 15px;
 	box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
 	transform: translateX(-50%);
@@ -330,7 +327,7 @@ html {
 /* the visitor's view: the way back */
 .adm-back {
 	position: fixed;
-	left: 22px;
+	right: 22px;
 	bottom: 22px;
 	z-index: 40;
 	padding: 11px 18px;
@@ -344,17 +341,12 @@ html {
 }
 
 @media (max-width: 760px) {
-	/* On a phone only the bar stays in sight; the rows above it pass under the header. */
-	.ctl {
-		top: calc(var(--bar) - 112px);
-	}
-
-	html {
-		scroll-padding-top: 140px;
-	}
-
 	.adm-note {
 		display: none;
+	}
+
+	.adm-toast {
+		bottom: 84px;
 	}
 
 	.adm-form {
@@ -366,9 +358,9 @@ html {
 	}
 
 	.adm-back {
-		right: 76px;
+		right: 16px;
 		left: 16px;
-		bottom: 16px;
+		bottom: 84px;
 		text-align: center;
 	}
 }
