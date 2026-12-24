@@ -36,6 +36,28 @@ function rs_work_log_page_items() {
 	return rs_work_log_manage() ? rs_work_log_all() : rs_work_log_items();
 }
 
+/**
+ * Whether WordPress's own bar stands on top of the page.
+ *
+ * The page is made without wp_head() and wp_footer(), which print the bar
+ * elsewhere, so it is printed by hand here. WordPress has it ready by then
+ * (_wp_admin_bar_init(), just before rs_work_log_render()). Only for whoever
+ * manages the log: their page is never cached, and ?visitor=1 stays a
+ * visitor's page.
+ *
+ * @return bool
+ */
+function rs_work_log_admin_bar() {
+	return rs_work_log_manage() && is_admin_bar_showing();
+}
+
+/** The bar itself, first thing in the body. */
+function rs_work_log_manage_top() {
+	if ( rs_work_log_admin_bar() ) {
+		wp_admin_bar_render();
+	}
+}
+
 /** The stylesheet, in the page's head. */
 function rs_work_log_manage_head() {
 	if ( ! rs_wla_can() ) {
@@ -43,6 +65,10 @@ function rs_work_log_manage_head() {
 	}
 	// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedStylesheet -- A standalone page without wp_head().
 	printf( '<link rel="stylesheet" href="%s">' . "\n", esc_url( RS_URI . '/assets/work-log-manage.min.css?ver=' . RS_VERSION ) );
+
+	if ( rs_work_log_admin_bar() ) {
+		wp_print_styles( array( 'admin-bar' ) );
+	}
 }
 
 /**
@@ -154,5 +180,9 @@ function rs_work_log_manage_tail() {
 	foreach ( array( 'work-log-api', 'work-log-manage' ) as $name ) {
 		// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- A standalone page without wp_footer().
 		printf( '<script src="%s"></script>' . "\n", esc_url( RS_URI . '/assets/' . $name . '.min.js?ver=' . RS_VERSION ) );
+	}
+
+	if ( rs_work_log_admin_bar() ) {
+		wp_print_scripts( array( 'admin-bar' ) );
 	}
 }

@@ -2,6 +2,43 @@
    Loaded only for someone signed in who may manage it; the variables are the
    page's own (parts/work-log.php). */
 
+/* WordPress's own bar on top: the page starts under it, and what stays in
+   sight while the page scrolls stays under it too. It steps aside for the
+   player, which takes the whole window. --ab is the bar's height. */
+:root:has(#wpadminbar) {
+	--ab: 32px;
+	margin-top: var(--ab);
+	scroll-padding-top: 122px;
+}
+
+body.locked #wpadminbar {
+	display: none;
+}
+
+:root:has(#wpadminbar) .bar {
+	top: var(--ab);
+}
+
+@media (min-width: 901px) {
+	:root:has(#wpadminbar) .side {
+		top: var(--ab);
+		min-height: calc(100svh - var(--ab));
+	}
+}
+
+@media (max-width: 782px) {
+	:root:has(#wpadminbar) {
+		--ab: 46px;
+	}
+}
+
+/* On a phone the bar scrolls away with the page. */
+@media (max-width: 600px) {
+	:root:has(#wpadminbar) .bar {
+		top: 0;
+	}
+}
+
 :root {
 	--good: #1a7f37;
 	--bad: #c02a20;

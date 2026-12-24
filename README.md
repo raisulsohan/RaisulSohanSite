@@ -2,7 +2,7 @@
 
 [![WordPress](https://img.shields.io/badge/WordPress-6.0%2B-21759b.svg?logo=wordpress&logoColor=white)](https://wordpress.org)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-777bb4.svg?logo=php&logoColor=white)](https://php.net)
-[![Version](https://img.shields.io/badge/Version-10.0.0-0080ff.svg)](style.css)
+[![Version](https://img.shields.io/badge/Version-10.0.1-0080ff.svg)](style.css)
 [![Zero-Plugin Architecture](https://img.shields.io/badge/Plugins-0%20(Built--in)-success.svg)](#how-it-works)
 [![Responsive](https://img.shields.io/badge/Responsive-Mobile%20%26%20Desktop-brightgreen.svg)](#how-it-works)
 
@@ -14,6 +14,7 @@ A beautifully crafted, bespoke WordPress theme designed and built by Raisul Soha
 
 **The work is the front page.**
 
+- **10.0.1: WordPress's own bar on the home page.** The home page is made without `wp_head()` and `wp_footer()`, which print the bar elsewhere, so whoever manages the log lost it there when signed in. It is now printed by hand (`rs_work_log_manage_top()`), what stays in sight stands under it, and it steps aside for the player. A visitor, and `?visitor=1`, get none of it.
 - **10.0.0: The Work Log is the home page, and everything else has its own address.** `raisulsohan.com/` opens on the work: who made it on the left (portrait, *Hire me*, *Get a free demo*, *Showreel*, the kinds as filters, the links to the writing, the tools and the CV), and on the right the calendar of the days work went up with every piece under it, newest first, a month at a time. There is one home for both editions, in English only, in a column of at most 1120 px, light or dark like the rest of the site.
   - **The list.** The newest piece is wide, the others stand in two even columns; 31 show, and a button brings the rest. A day in the calendar leads to its pieces, and choosing a kind fades the days without one. The Editor view and the List / Editor switch are gone. The pop-up player, the silent preview, addresses with a piece (`/#hormuz`, `/#map-showreel/3`) and the controls for whoever manages the log work as before.
   - **"Hire me" and "Get a free demo", two buttons in four places.** Always in sight on the left (on a phone, in a bar at the foot of the screen); in a card between the pieces, after seven and then every twelve, with a line that follows the chosen kind (*Need a map like these?*); under a playing piece (*Want one like this?*); and at the end. Each opens a window with WhatsApp and Email and a message already begun, naming the piece that is playing. The number is the CV's WhatsApp link, the address the theme's email (`rs_hire_contacts()`).

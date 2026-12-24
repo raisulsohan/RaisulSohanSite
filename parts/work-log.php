@@ -560,6 +560,7 @@ $rs_wl_ld = array(
 <?php rs_work_log_manage_head(); ?>
 </head>
 <body>
+<?php rs_work_log_manage_top(); ?>
 <a class="sr" href="#log">Skip to the work</a>
 
 <main class="wrap two">
